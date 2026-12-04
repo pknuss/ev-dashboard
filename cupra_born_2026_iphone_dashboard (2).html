@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <!-- iPhone viewport with notch & dynamic island safe area cover -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Cupra Born Mobile Rechner</title>
+  
+  <!-- Apple Web App / PWA Meta Tags for Standalone iPhone Mode -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Born Lader">
+  <meta name="theme-color" content="#080c14">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            cupra: {
+              copper: '#c88349',
+              'copper-light': '#e59866',
+              'copper-dark': '#9b5e2b',
+              petrol: '#0b111e',
+              surface: '#111827',
+              card: '#151f30',
+              border: '#1f2d42'
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Outfit', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* iOS Safe-Area support */
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+      --sal: env(safe-area-inset-left, 0px);
+      --sar: env(safe-area-inset-right, 0px);
+    }
+    
+    body {
+      background-color: #080c14;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(200, 131, 73, 0.12) 0%, transparent 60%),
+        radial-gradient(circle at 50% 100%, rgba(15, 23, 42, 0.8) 0%, transparent 60%);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+
+    /* iPhone Optimized Touch Sliders */
+    input[type=range] {
+      -webkit-appearance: none;
+      background: #1e293b;
+      height: 10px;
+      border-radius: 9999px;
+      outline: none;
+      touch-action: pan-x;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 28px;
+      width: 28px;
+      border-radius: 50%;
+      background: #c88349;
+      border: 3.5px solid #0b111e;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.5), 0 0 12px rgba(200, 131, 73, 0.6);
+      cursor: pointer;
+    }
+
+    /* Hide scrollbars for clean iOS look */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Active touch response */
+    .tap-press:active {
+      transform: scale(0.97);
+      transition: transform 0.1s ease;
+    }
+  </style>
+</head>
+
+<body class="text-slate-100 min-h-screen flex flex-col font-sans pt-[env(safe-area-inset-top)] pb-[calc(env(safe-area-inset-bottom)+75px)] antialiased">
+
+  <!-- iOS Header Bar -->
+  <header class="sticky top-0 z-40 bg-cupra-petrol/85 backdrop-blur-xl border-b border-cupra-border/70 px-4 py-3">
+    <div class="max-w-md mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cupra-copper to-cupra-copper-dark p-0.5 flex items-center justify-center shadow-md shadow-cupra-copper/25">
+          <div class="w-full h-full bg-cupra-petrol rounded-[6px] flex items-center justify-center">
+            <svg class="w-4 h-4 text-cupra-copper" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L4 9v6l8 7 8-7V9l-8-7zm0 3.2L18 10v4l-6 5.2L6 14v-4l6-4.8z"/>
+              <path d="M12 7.5L8 11h8l-4-3.5zm0 9L9 13h6l-3 3.5z" opacity="0.8"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-bold text-base text-white tracking-tight">CUPRA BORN</span>
+            <span class="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-cupra-copper/20 text-cupra-copper border border-cupra-copper/30">2026</span>
+          </div>
+          <div class="text-[11px] text-slate-400 font-mono">Endurance • 79 kWh Netto</div>
+        </div>
+      </div>
+
+      <!-- Quick Peak Spec Pill -->
+      <div class="text-right">
+        <span class="text-[10px] text-slate-400 block uppercase tracking-wider font-semibold">DC Peak</span>
+        <span class="font-display font-extrabold text-sm text-cupra-copper">183 kW</span>
+      </div>
+    </div>
+
+    <!-- Native-like iOS Segmented View Switch -->
+    <div class="max-w-md mx-auto mt-2.5">
+      <div class="bg-slate-900/90 p-1 rounded-xl border border-slate-800 flex text-xs font-medium">
+        <button id="tabBtnChargers" onclick="switchTab('chargers')" class="flex-1 py-1.5 rounded-lg text-center transition font-semibold bg-cupra-copper text-black shadow-sm">
+          ⚡ Lader
+        </button>
+        <button id="tabBtnCurve" onclick="switchTab('curve')" class="flex-1 py-1.5 rounded-lg text-center transition font-semibold text-slate-400 hover:text-white">
+          📈 Kurve
+        </button>
+        <button id="tabBtnInfo" onclick="switchTab('info')" class="flex-1 py-1.5 rounded-lg text-center transition font-semibold text-slate-400 hover:text-white">
+          ℹ️ Born Info
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-md w-full mx-auto px-4 py-4 space-y-4 flex-grow">
+
+    <!-- Card 1: SoC & Battery Adjuster -->
+    <section class="bg-cupra-surface/90 border border-cupra-border rounded-2xl p-4 shadow-xl backdrop-blur-md space-y-4">
+      
+      <!-- Scenario Quick Presets (Big Touch Buttons) -->
+      <div class="flex items-center justify-between gap-1.5">
+        <button onclick="setScenario(20, 80)" class="tap-press flex-1 py-2 px-1 text-center rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-semibold text-slate-200">
+          ⚡ Pendler<br><span class="text-cupra-copper text-[11px]">20→80%</span>
+        </button>
+        <button onclick="setScenario(10, 80)" class="tap-press flex-1 py-2 px-1 text-center rounded-xl bg-cupra-copper/15 border border-cupra-copper/50 text-xs font-bold text-cupra-copper">
+          🚀 Roadtrip<br><span class="text-white text-[11px]">10→80%</span>
+        </button>
+        <button onclick="setScenario(10, 100)" class="tap-press flex-1 py-2 px-1 text-center rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-semibold text-slate-200">
+          🔋 Voll<br><span class="text-cupra-copper text-[11px]">10→100%</span>
+        </button>
+      </div>
+
+      <!-- Start SoC Slider -->
+      <div class="space-y-1.5 pt-1">
+        <div class="flex justify-between items-center text-xs">
+          <span class="font-medium text-slate-300 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            Start SoC
+          </span>
+          <div class="flex items-center gap-1.5 font-mono">
+            <span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300 border border-slate-700" id="startSocWltp">63 km</span>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-950/60 text-[10px] text-emerald-300 border border-emerald-800" id="startSocReal">49 km</span>
+            <span class="font-display font-bold text-base text-white ml-1 w-9 text-right" id="startSocDisplay">10%</span>
+          </div>
+        </div>
+        <input type="range" id="startSoc" min="0" max="95" value="10" step="1" class="w-full">
+      </div>
+
+      <!-- Target SoC Slider -->
+      <div class="space-y-1.5">
+        <div class="flex justify-between items-center text-xs">
+          <span class="font-medium text-slate-300 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Ziel SoC
+          </span>
+          <div class="flex items-center gap-1.5 font-mono">
+            <span class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300 border border-slate-700" id="targetSocWltp">502 km</span>
+            <span class="px-1.5 py-0.5 rounded bg-emerald-950/60 text-[10px] text-emerald-300 border border-emerald-800" id="targetSocReal">388 km</span>
+            <span class="font-display font-bold text-base text-cupra-copper ml-1 w-9 text-right" id="targetSocDisplay">80%</span>
+          </div>
+        </div>
+        <input type="range" id="targetSoc" min="5" max="100" value="80" step="1" class="w-full">
+      </div>
+
+      <!-- Visual Battery Mini-Bar -->
+      <div class="pt-2 border-t border-slate-800">
+        <div class="relative w-full h-8 bg-slate-950 rounded-xl border border-slate-700/80 p-0.5 flex items-center pr-1.5 shadow-inner">
+          <div class="absolute -right-2 top-1/2 -translate-y-1/2 w-1.5 h-3.5 bg-slate-600 rounded-r-sm"></div>
+          <div class="w-full h-full bg-slate-900 rounded-lg overflow-hidden flex">
+            <div id="batteryStartSegment" class="h-full bg-slate-600 transition-all duration-200 border-r border-slate-500/50" style="width: 10%;"></div>
+            <div id="batteryDeltaSegment" class="h-full bg-gradient-to-r from-cupra-copper-dark via-cupra-copper to-cupra-copper-light transition-all duration-200 flex items-center justify-center" style="width: 70%;">
+              <span class="text-[10px] font-bold text-black">+<span id="deltaPercentDisplay">70</span>%</span>
+            </div>
+            <div id="batteryRemainingSegment" class="h-full bg-transparent flex-grow"></div>
+          </div>
+        </div>
+
+        <!-- Gained Distance Stats -->
+        <div class="grid grid-cols-2 gap-2 mt-2.5">
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 text-center">
+            <span class="text-[10px] text-slate-400 block font-medium">Zuwachs WLTP</span>
+            <div class="font-display font-extrabold text-lg text-white mt-0.5">
+              +<span id="rangeWltpGained">439</span> <span class="text-xs text-cupra-copper">km</span>
+            </div>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5 text-center">
+            <span class="text-[10px] text-emerald-400/90 block font-medium">Zuwachs Real</span>
+            <div class="font-display font-extrabold text-lg text-emerald-400 mt-0.5">
+              +<span id="rangeRealGained">340</span> <span class="text-xs text-emerald-500">km</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] text-slate-400 mt-2 px-1">
+          <span>Netto-Bedarf: <strong class="text-white font-mono" id="netEnergySummary">55.3 kWh</strong></span>
+          <button onclick="toggleTariffs()" class="text-cupra-copper underline flex items-center gap-1">
+            <span>Tarife anpassen</span>
+            <svg id="tariffChevron" class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+        </div>
+
+        <!-- Collapsible Tariff Adjustment -->
+        <div id="tariffDrawer" class="hidden mt-3 pt-3 border-t border-slate-800 space-y-2.5">
+          <div>
+            <div class="flex justify-between text-xs text-slate-400 mb-1">
+              <span>AC Home:</span>
+              <span id="acPriceLabel" class="text-cupra-copper font-bold">0,30 €/kWh</span>
+            </div>
+            <input type="range" id="acPrice" min="0.05" max="1.00" value="0.30" step="0.01" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs text-slate-400 mb-1">
+              <span>AC öffentlich:</span>
+              <span id="acPublicPriceLabel" class="text-cupra-copper font-bold">0,45 €/kWh</span>
+            </div>
+            <input type="range" id="acPublicPrice" min="0.10" max="1.00" value="0.45" step="0.01" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs text-slate-400 mb-1">
+              <span>DC öffentlich:</span>
+              <span id="dcPriceLabel" class="text-cupra-copper font-bold">0,59 €/kWh</span>
+            </div>
+            <input type="range" id="dcPrice" min="0.10" max="1.00" value="0.59" step="0.01" class="w-full">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: CHARGER CARDS -->
+    <section id="tabContentChargers" class="space-y-3">
+      
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <button onclick="filterChargers('all')" id="filterAll" class="tap-press px-3 py-1.5 rounded-full text-xs font-bold bg-cupra-copper text-black whitespace-nowrap">
+          Alle (7)
+        </button>
+        <button onclick="filterChargers('DC')" id="filterDC" class="tap-press px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap">
+          ⚡ DC Schnelllader
+        </button>
+        <button onclick="filterChargers('AC')" id="filterAC" class="tap-press px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap">
+          🔌 AC Wallbox & Dose
+        </button>
+      </div>
+
+      <!-- Dynamic Cards -->
+      <div id="chargerCardsContainer" class="space-y-3">
+        <!-- Injected via JavaScript -->
+      </div>
+    </section>
+
+    <!-- TAB 2: CHARGING CURVE -->
+    <section id="tabContentCurve" class="hidden space-y-3">
+      <div class="bg-cupra-surface/90 border border-cupra-border rounded-2xl p-4 shadow-xl">
+        <div class="mb-3">
+          <h3 class="font-display font-bold text-base text-white">Cupra Born Ladekurve</h3>
+          <p class="text-xs text-slate-400">183 kW Peak bis ~28% SoC mit temperaturgeführtem BMS</p>
+        </div>
+
+        <div class="relative w-full h-[250px]">
+          <canvas id="chargingCurveChart"></canvas>
+        </div>
+
+        <div class="mt-3 pt-3 border-t border-slate-800 text-xs text-slate-400 space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-1 bg-cupra-copper rounded-full"></span>
+            <span>Hervorgehobener Bereich: Dein gewähltes SoC-Fenster</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-1 bg-sky-400 rounded-full"></span>
+            <span>11 kW On-Board Limit bei AC</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRAXIS WISSEN -->
+    <section id="tabContentInfo" class="hidden space-y-3">
+      <div class="bg-cupra-surface/90 border border-cupra-border rounded-2xl p-4 shadow-xl space-y-3">
+        <h3 class="font-display font-bold text-base text-white">Praxis-Tipps Born 2026</h3>
+        
+        <!-- Accordion 1 -->
+        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="font-semibold text-cupra-copper text-xs mb-1 flex items-center gap-1.5">
+            <span>⚡</span> Warum keine 22 kW AC?
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Der Cupra Born verfügt über einen internen 11 kW On-Board Lader (3×16A). An einer 22 kW Wallbox (32A) lädt das Fahrzeug aus Sicherheits- und Bauteilgründen mit maximal 11 kW.
+          </p>
+        </div>
+
+        <!-- Accordion 2 -->
+        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="font-semibold text-emerald-400 text-xs mb-1 flex items-center gap-1.5">
+            <span>❄️</span> Vorkonditionierung 2026
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Im Modelljahr 2026 wärmt der Born die Batterie bei aktiviertem Navigationsziel oder per manuellem Button im Infotainment vor, um auch im Winter sofort 183 kW Ladepeak zu erreichen.
+          </p>
+        </div>
+
+        <!-- Accordion 3 -->
+        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="font-semibold text-white text-xs mb-1 flex items-center gap-1.5">
+            <span>⏱️</span> 10% → 80% Taktik
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Von 10% auf 80% vergehen nur 28 Minuten. Für die letzten 20% drosselt das System die Leistung stark ab – auf Langstrecke spart ein Zwischenstopp bei 80% spürbar Reisezeit.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed iOS Bottom Bar (Always Accessible Key Metrics) -->
+  <aside class="fixed bottom-0 inset-x-0 bg-cupra-petrol/95 backdrop-blur-2xl border-t border-cupra-border/90 px-4 py-2.5 pb-[max(0.6rem,env(safe-area-inset-bottom))] z-50">
+    <div class="max-w-md mx-auto flex items-center justify-between">
+      <div>
+        <div class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">HPC Ultra-Fast (183 kW)</div>
+        <div class="flex items-baseline gap-1.5">
+          <span id="quickHpcDuration" class="font-display font-black text-2xl text-cupra-copper">28 Min.</span>
+          <span id="quickHpcCost" class="text-xs font-mono text-slate-300">~34,16 €</span>
+        </div>
+      </div>
+      <button onclick="setScenario(10, 80); switchTab('chargers');" class="tap-press py-2 px-3.5 rounded-xl bg-cupra-copper text-black font-display font-bold text-xs shadow-md shadow-cupra-copper/30 active:scale-95">
+        10→80% Reset
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    // Vehicle Constants: Cupra Born Endurance 2026
+    const BATTERY_NET_KWH = 79.0;
+    const RANGE_WLTP_KM = 627.0;
+    const RANGE_REAL_KM = 485.0;
+
+    // Realistic MEB 79 kWh Charging Curve
+    const dcPowerProfile183 = [
+      { soc: 0,  kw: 130 },
+      { soc: 5,  kw: 165 },
+      { soc: 10, kw: 183 },
+      { soc: 20, kw: 183 },
+      { soc: 28, kw: 180 },
+      { soc: 35, kw: 160 },
+      { soc: 45, kw: 140 },
+      { soc: 55, kw: 120 },
+      { soc: 65, kw: 95 },
+      { soc: 75, kw: 72 },
+      { soc: 80, kw: 52 },
+      { soc: 85, kw: 36 },
+      { soc: 90, kw: 24 },
+      { soc: 95, kw: 15 },
+      { soc: 100, kw: 8 }
+    ];
+
+    function getHpcPowerAtSoc(soc) {
+      if (soc <= dcPowerProfile183[0].soc) return dcPowerProfile183[0].kw;
+      if (soc >= 100) return dcPowerProfile183[dcPowerProfile183.length - 1].kw;
+
+      for (let i = 0; i < dcPowerProfile183.length - 1; i++) {
+        const p1 = dcPowerProfile183[i];
+        const p2 = dcPowerProfile183[i + 1];
+        if (soc >= p1.soc && soc <= p2.soc) {
+          const ratio = (soc - p1.soc) / (p2.soc - p1.soc);
+          return p1.kw + ratio * (p2.kw - p1.kw);
+        }
+      }
+      return 50;
+    }
+
+    // 6 Charger Hardware Configurations
+    const CHARGER_CONFIGS = [
+      {
+        id: 'schuko',
+        title: 'Schuko Haushaltssteckdose',
+        subtitle: '1-phasig 230V / 10A Notladung',
+        badge: 'AC Notladung',
+        badgeColor: 'bg-slate-800 text-slate-300 border-slate-700',
+        maxPowerKw: 2.3,
+        type: 'AC',
+        tariffType: 'AC_HOME',
+        lossPercent: 12,
+        note: 'Notlösung für die Garage. Höhere Ladeverluste durch lange Steuergeräte-Laufzeit.'
+      },
+      {
+        id: 'cee_blue',
+        title: 'Camping CEE Blau',
+        subtitle: '1-phasig 230V / 16A dauerlastsicher',
+        badge: 'AC Camping',
+        badgeColor: 'bg-blue-900/40 text-blue-300 border-blue-800',
+        maxPowerKw: 3.7,
+        type: 'AC',
+        tariffType: 'AC_HOME',
+        lossPercent: 10,
+        note: 'Dauerlastsichere Camping-Steckdose mit mobilem Ladeziegel.'
+      },
+      {
+        id: 'wallbox_11',
+        title: 'Heim-Wallbox / CEE Rot 16A',
+        subtitle: '3-phasig 400V / 16A (AC Optimum)',
+        badge: 'AC Optimum',
+        badgeColor: 'bg-emerald-900/40 text-emerald-300 border-emerald-800',
+        maxPowerKw: 11.0,
+        type: 'AC',
+        tariffType: 'AC_HOME',
+        lossPercent: 8,
+        note: 'Perfekt für den Alltag über Nacht. Schont die Batterie maximal.'
+      },
+      {
+        id: 'ac_public_11',
+        title: 'Öffentliche AC Ladesäule',
+        subtitle: 'Typ 2 (11 / 22 kW Säule im Stadtgebiet)',
+        badge: 'AC Öffentlich',
+        badgeColor: 'bg-teal-900/40 text-teal-300 border-teal-800',
+        maxPowerKw: 11.0,
+        type: 'AC',
+        tariffType: 'AC_PUBLIC',
+        lossPercent: 8,
+        note: 'Klassische Stadtladesäule. Auch an 22 kW Säulen lädt der Born mit maximal 11 kW On-Board.'
+      },
+      {
+        id: 'dc_50',
+        title: 'DC Schnelllader (50 kW)',
+        subtitle: 'Triple-Charger / Raststätte / Supermarkt',
+        badge: 'DC 50 kW',
+        badgeColor: 'bg-slate-800 text-slate-300 border-slate-700',
+        maxPowerKw: 50.0,
+        type: 'DC',
+        tariffType: 'DC_PUBLIC',
+        lossPercent: 5,
+        note: 'Kompakte Gleichstromsäule. Ideal während eines 45-Minuten-Einkaufs.'
+      },
+      {
+        id: 'dc_150',
+        title: 'DC Schnelllader (150 kW)',
+        subtitle: 'Autobahn / EnBW / Aral pulse',
+        badge: 'DC 150 kW',
+        badgeColor: 'bg-sky-900/40 text-sky-300 border-sky-800',
+        maxPowerKw: 150.0,
+        type: 'DC',
+        tariffType: 'DC_PUBLIC',
+        lossPercent: 5,
+        note: 'Hervorragende Reisegeschwindigkeit auf der Fernstrecke.'
+      },
+      {
+        id: 'dc_hpc',
+        title: 'DC HPC Ultra-Fast (183 kW)',
+        subtitle: 'Ionity / Fastned / Tesla v4',
+        badge: 'CUPRA MAX PEAK',
+        badgeColor: 'bg-cupra-copper/20 text-cupra-copper border-cupra-copper/50 font-bold',
+        maxPowerKw: 183.0,
+        type: 'DC',
+        tariffType: 'DC_PUBLIC',
+        isHpc: true,
+        lossPercent: 4.5,
+        note: 'Maximaler Peak des Born Endurance mit vorkonditionierter Batterie!'
+      }
+    ];
+
+    // Calculation Routine
+    function calculateChargerResult(charger, startSoc, targetSoc, acHomePrice, acPublicPrice, dcPrice) {
+      const deltaPercent = targetSoc - startSoc;
+      const netKwhNeeded = (deltaPercent / 100) * BATTERY_NET_KWH;
+      
+      const efficiency = (100 - charger.lossPercent) / 100;
+      const grossKwhDrawn = netKwhNeeded / efficiency;
+      const lossKwh = grossKwhDrawn - netKwhNeeded;
+
+      let pricePerKwh = acHomePrice;
+      if (charger.tariffType === 'AC_PUBLIC') {
+        pricePerKwh = acPublicPrice;
+      } else if (charger.tariffType === 'DC_PUBLIC' || charger.type === 'DC') {
+        pricePerKwh = dcPrice;
+      }
+
+      const totalCost = grossKwhDrawn * pricePerKwh;
+
+      let durationHours = 0;
+      if (charger.type === 'AC') {
+        const effectiveNetKw = charger.maxPowerKw * efficiency;
+        durationHours = netKwhNeeded / effectiveNetKw;
+      } else {
+        let totalH = 0;
+        for (let s = startSoc; s < targetSoc; s++) {
+          const kwhChunk = (1 / 100) * BATTERY_NET_KWH;
+          const carCurvePower = getHpcPowerAtSoc(s);
+          const actualPowerKw = Math.min(charger.maxPowerKw, carCurvePower);
+          const effectiveChunkPower = actualPowerKw * efficiency;
+          totalH += kwhChunk / effectiveChunkPower;
+        }
+        durationHours = totalH;
+      }
+
+      const totalMinutes = Math.round(durationHours * 60);
+      const hours = Math.floor(totalMinutes / 60);
+      const mins = totalMinutes % 60;
+      
+      let durationFormatted = hours > 0 
+        ? `${hours} Std. ${mins > 0 ? mins + ' Min.' : ''}`
+        : `${mins} Min.`;
+
+      const wltpGained = deltaPercent * (RANGE_WLTP_KM / 100);
+      const kmPerHour = durationHours > 0 ? Math.round(wltpGained / durationHours) : 0;
+
+      return {
+        durationHours,
+        totalMinutes,
+        durationFormatted,
+        netKwhNeeded,
+        grossKwhDrawn,
+        lossKwh,
+        totalCost,
+        kmPerHour
+      };
+    }
+
+    // DOM Elements
+    const startSocSlider = document.getElementById('startSoc');
+    const targetSocSlider = document.getElementById('targetSoc');
+    const startSocDisplay = document.getElementById('startSocDisplay');
+    const targetSocDisplay = document.getElementById('targetSocDisplay');
+    const startSocWltp = document.getElementById('startSocWltp');
+    const startSocReal = document.getElementById('startSocReal');
+    const targetSocWltp = document.getElementById('targetSocWltp');
+    const targetSocReal = document.getElementById('targetSocReal');
+
+    const acPriceSlider = document.getElementById('acPrice');
+    const acPublicPriceSlider = document.getElementById('acPublicPrice');
+    const dcPriceSlider = document.getElementById('dcPrice');
+    const acPriceLabel = document.getElementById('acPriceLabel');
+    const acPublicPriceLabel = document.getElementById('acPublicPriceLabel');
+    const dcPriceLabel = document.getElementById('dcPriceLabel');
+
+    const batteryStartSegment = document.getElementById('batteryStartSegment');
+    const batteryDeltaSegment = document.getElementById('batteryDeltaSegment');
+    const deltaPercentDisplay = document.getElementById('deltaPercentDisplay');
+    const netEnergySummary = document.getElementById('netEnergySummary');
+    const rangeWltpGained = document.getElementById('rangeWltpGained');
+    const rangeRealGained = document.getElementById('rangeRealGained');
+    const chargerCardsContainer = document.getElementById('chargerCardsContainer');
+    const quickHpcDuration = document.getElementById('quickHpcDuration');
+    const quickHpcCost = document.getElementById('quickHpcCost');
+
+    let currentFilter = 'all';
+    let chartInstance = null;
+
+    // Tab Navigation
+    window.switchTab = function(tab) {
+      const tabs = ['chargers', 'curve', 'info'];
+      tabs.forEach(t => {
+        const content = document.getElementById(`tabContent${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        const btn = document.getElementById(`tabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
+        if (t === tab) {
+          content.classList.remove('hidden');
+          btn.className = 'flex-1 py-1.5 rounded-lg text-center transition font-semibold bg-cupra-copper text-black shadow-sm';
+        } else {
+          content.classList.add('hidden');
+          btn.className = 'flex-1 py-1.5 rounded-lg text-center transition font-semibold text-slate-400 hover:text-white';
+        }
+      });
+
+      if (tab === 'curve' && chartInstance) {
+        setTimeout(() => chartInstance.resize(), 50);
+      }
+    };
+
+    // Filter Chips for Mobile Chargers
+    window.filterChargers = function(type) {
+      currentFilter = type;
+      const filterElements = {
+        all: document.getElementById('filterAll'),
+        DC: document.getElementById('filterDC'),
+        AC: document.getElementById('filterAC')
+      };
+
+      Object.entries(filterElements).forEach(([key, el]) => {
+        if (!el) return;
+        if (key === type) {
+          el.className = 'tap-press px-3 py-1.5 rounded-full text-xs font-bold bg-cupra-copper text-black whitespace-nowrap shadow-sm';
+        } else {
+          el.className = 'tap-press px-3 py-1.5 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap';
+        }
+      });
+
+      // Update cards immediately with active filter
+      updateAll();
+    };
+
+    // Toggle Tariffs Accordion
+    window.toggleTariffs = function() {
+      const drawer = document.getElementById('tariffDrawer');
+      const chevron = document.getElementById('tariffChevron');
+      drawer.classList.toggle('hidden');
+      chevron.classList.toggle('rotate-180');
+    };
+
+    // Preset Scenario Setter
+    window.setScenario = function(start, target) {
+      startSocSlider.value = start;
+      targetSocSlider.value = target;
+      updateAll();
+    };
+
+    // Keep sliders valid
+    function validateSliders() {
+      let start = parseInt(startSocSlider.value);
+      let target = parseInt(targetSocSlider.value);
+      if (start >= target) {
+        if (target < 100) {
+          target = start + 5;
+          targetSocSlider.value = Math.min(100, target);
+        } else {
+          start = target - 5;
+          startSocSlider.value = Math.max(0, start);
+        }
+      }
+    }
+
+    function updateChargerCards(startSoc, targetSoc, acHomePrice, acPublicPrice, dcPrice) {
+      chargerCardsContainer.innerHTML = '';
+
+      // Always update bottom persistent quick bar with HPC metric regardless of filter
+      const hpcConfig = CHARGER_CONFIGS.find(c => c.id === 'dc_hpc');
+      if (hpcConfig) {
+        const hpcRes = calculateChargerResult(hpcConfig, startSoc, targetSoc, acHomePrice, acPublicPrice, dcPrice);
+        quickHpcDuration.innerText = hpcRes.durationFormatted;
+        quickHpcCost.innerText = `~${hpcRes.totalCost.toFixed(2)} €`;
+      }
+
+      const filtered = CHARGER_CONFIGS.filter(c => {
+        if (currentFilter === 'all') return true;
+        return c.type === currentFilter;
+      });
+
+      filtered.forEach(charger => {
+        const res = calculateChargerResult(charger, startSoc, targetSoc, acHomePrice, acPublicPrice, dcPrice);
+        const isHighlight = charger.isHpc;
+
+        const card = document.createElement('div');
+        card.className = `rounded-2xl p-4 transition-all duration-200 border ${
+          isHighlight 
+            ? 'bg-gradient-to-b from-cupra-surface to-cupra-petrol border-cupra-copper shadow-lg shadow-cupra-copper/15' 
+            : 'bg-cupra-surface/90 border-cupra-border shadow-md'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-md border ${charger.badgeColor}">
+              ${charger.badge}
+            </span>
+            <span class="text-xs font-mono font-bold ${charger.type === 'DC' ? 'text-cupra-copper' : 'text-slate-300'}">
+              ${charger.type === 'DC' ? '⚡ ' + charger.maxPowerKw + ' kW Peak' : charger.maxPowerKw + ' kW AC'}
+            </span>
+          </div>
+
+          <div class="flex justify-between items-baseline mb-2">
+            <div>
+              <h4 class="font-display font-bold text-sm text-white">${charger.title}</h4>
+              <p class="text-[11px] text-slate-400">${charger.subtitle}</p>
+            </div>
+          </div>
+
+          <!-- Big Time Highlight -->
+          <div class="p-3 rounded-xl mb-3 flex items-center justify-between ${isHighlight ? 'bg-cupra-copper/15 border border-cupra-copper/40' : 'bg-slate-900 border border-slate-800'}">
+            <div>
+              <span class="text-[10px] text-slate-400 block uppercase font-medium">Ladedauer</span>
+              <div class="font-display font-extrabold text-2xl ${isHighlight ? 'text-cupra-copper' : 'text-white'} leading-tight">
+                ${res.durationFormatted}
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] text-slate-400 block uppercase font-medium">Kosten</span>
+              <div class="font-mono font-bold text-base text-white">
+                ${res.totalCost.toFixed(2)} €
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Stats Bar -->
+          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-400 border-t border-slate-800/80 pt-2">
+            <div>Strom: <strong class="text-slate-200 font-mono">${res.grossKwhDrawn.toFixed(1)} kWh</strong> (inkl. ${charger.lossPercent}%)</div>
+            <div class="text-right">Tempo: <strong class="text-emerald-400 font-mono">+${res.kmPerHour} km/h</strong></div>
+          </div>
+        `;
+
+        chargerCardsContainer.appendChild(card);
+      });
+    }
+
+    function initOrUpdateChart(startSoc, targetSoc) {
+      const ctx = document.getElementById('chargingCurveChart').getContext('2d');
+
+      const labels = [];
+      const dcCurveData = [];
+      const acCurveData = [];
+
+      for (let s = 0; s <= 100; s += 2) {
+        labels.push(s + '%');
+        dcCurveData.push(getHpcPowerAtSoc(s));
+        acCurveData.push(11);
+      }
+
+      const activeWindowData = labels.map((_, i) => {
+        const s = i * 2;
+        return (s >= startSoc && s <= targetSoc) ? getHpcPowerAtSoc(s) : null;
+      });
+
+      if (chartInstance) {
+        chartInstance.data.datasets[0].data = dcCurveData;
+        chartInstance.data.datasets[1].data = activeWindowData;
+        chartInstance.data.datasets[2].data = acCurveData;
+        chartInstance.update();
+        return;
+      }
+
+      chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'HPC Peak 183 kW',
+              data: dcCurveData,
+              borderColor: '#64748b',
+              borderWidth: 2,
+              borderDash: [3, 3],
+              pointRadius: 0,
+              tension: 0.35,
+              fill: false
+            },
+            {
+              label: 'Gewähltes Fenster',
+              data: activeWindowData,
+              borderColor: '#c88349',
+              borderWidth: 3,
+              backgroundColor: 'rgba(200, 131, 73, 0.25)',
+              pointRadius: 0,
+              fill: true,
+              tension: 0.35
+            },
+            {
+              label: '11 kW AC',
+              data: acCurveData,
+              borderColor: '#38bdf8',
+              borderWidth: 1.5,
+              pointRadius: 0,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              titleColor: '#c88349',
+              bodyColor: '#f1f5f9',
+              borderColor: '#334155',
+              borderWidth: 1,
+              padding: 8
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: '#1e293b' },
+              ticks: { color: '#64748b', maxTicksLimit: 6 }
+            },
+            y: {
+              min: 0,
+              max: 200,
+              grid: { color: '#1e293b' },
+              ticks: {
+                color: '#64748b',
+                stepSize: 50,
+                callback: v => v + ' kW'
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Central Update Function
+    function updateAll() {
+      validateSliders();
+
+      const startSoc = parseInt(startSocSlider.value);
+      const targetSoc = parseInt(targetSocSlider.value);
+      const acHomePrice = parseFloat(acPriceSlider.value);
+      const acPublicPrice = parseFloat(acPublicPriceSlider.value);
+      const dcPrice = parseFloat(dcPriceSlider.value);
+
+      // Labels
+      startSocDisplay.innerText = startSoc + '%';
+      targetSocDisplay.innerText = targetSoc + '%';
+
+      // Live WLTP / Real Ranges
+      const startWltp = Math.round((startSoc / 100) * RANGE_WLTP_KM);
+      const startReal = Math.round((startSoc / 100) * RANGE_REAL_KM);
+      const targetWltp = Math.round((targetSoc / 100) * RANGE_WLTP_KM);
+      const targetReal = Math.round((targetSoc / 100) * RANGE_REAL_KM);
+
+      startSocWltp.innerText = `${startWltp} km`;
+      startSocReal.innerText = `${startReal} km`;
+      targetSocWltp.innerText = `${targetWltp} km`;
+      targetSocReal.innerText = `${targetReal} km`;
+
+      acPriceLabel.innerText = acHomePrice.toFixed(2).replace('.', ',') + ' €/kWh';
+      acPublicPriceLabel.innerText = acPublicPrice.toFixed(2).replace('.', ',') + ' €/kWh';
+      dcPriceLabel.innerText = dcPrice.toFixed(2).replace('.', ',') + ' €/kWh';
+
+      // Delta Calculations
+      const deltaPercent = targetSoc - startSoc;
+      const netKwh = (deltaPercent / 100) * BATTERY_NET_KWH;
+      const gainedWltp = Math.round(deltaPercent * (RANGE_WLTP_KM / 100));
+      const gainedReal = Math.round(deltaPercent * (RANGE_REAL_KM / 100));
+
+      batteryStartSegment.style.width = startSoc + '%';
+      batteryDeltaSegment.style.width = deltaPercent + '%';
+      deltaPercentDisplay.innerText = deltaPercent;
+
+      netEnergySummary.innerText = `${netKwh.toFixed(1)} kWh`;
+      rangeWltpGained.innerText = gainedWltp;
+      rangeRealGained.innerText = gainedReal;
+
+      updateChargerCards(startSoc, targetSoc, acHomePrice, acPublicPrice, dcPrice);
+      initOrUpdateChart(startSoc, targetSoc);
+    }
+
+    // Attach Listeners
+    startSocSlider.addEventListener('input', updateAll);
+    targetSocSlider.addEventListener('input', updateAll);
+    acPriceSlider.addEventListener('input', updateAll);
+    acPublicPriceSlider.addEventListener('input', updateAll);
+    dcPriceSlider.addEventListener('input', updateAll);
+
+    // Initial render
+    window.addEventListener('DOMContentLoaded', updateAll);
+  </script>
+</body>
+</html>
