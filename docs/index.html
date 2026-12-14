@@ -30,6 +30,7 @@
       --em300: #6ee7b7; --em400: #34d399; --em500: #10b981;
       --amber300: #fcd34d; --amber400: #fbbf24;
       --sky400: #38bdf8;
+      --red400: #f87171;
 
       --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -145,15 +146,16 @@
       height: 22px; width: 22px; border-radius: 50%; background: var(--copper);
       border: 3.5px solid var(--petrol); box-shadow: 0 0 12px rgba(200, 131, 73, 0.6); cursor: pointer;
     }
-    .slider-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
-    .slider-label { display: flex; align-items: center; gap: 6px; font-weight: 500; color: var(--s300); }
+    .slider-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 6px; }
+    .slider-label { display: flex; align-items: center; gap: 6px; font-weight: 500; color: var(--s300); white-space: nowrap; }
     .dot { width: 8px; height: 8px; border-radius: 50%; }
     .dot.amber { background: var(--amber400); }
     .dot.green { background: var(--em400); }
-    .slider-values { display: flex; align-items: center; gap: 6px; font-family: var(--mono); }
-    .pill { padding: 2px 6px; border-radius: 4px; font-size: 10px; background: var(--s800); color: var(--s300); border: 1px solid var(--s700); }
+    .slider-values { display: flex; align-items: center; gap: 5px; font-family: var(--mono); }
+    .pill { padding: 2px 6px; border-radius: 4px; font-size: 10px; background: var(--s800); color: var(--s300); border: 1px solid var(--s700); white-space: nowrap; }
+    .pill .tag { font-family: var(--font); font-weight: 700; font-size: 8.5px; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.75; margin-right: 3px; }
     .pill.real { background: rgba(2, 44, 34, 0.6); color: var(--em300); border-color: #065f46; }
-    .soc-value { font-family: var(--font-display); font-weight: 700; font-size: 16px; color: #fff; margin-left: 4px; width: 40px; text-align: right; }
+    .soc-value { font-family: var(--font-display); font-weight: 700; font-size: 16px; color: #fff; margin-left: 2px; width: 40px; text-align: right; }
     .soc-value.copper { color: var(--copper); }
 
     /* ---------- Battery ---------- */
@@ -186,18 +188,68 @@
 
     .summary-row { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--s400); margin-top: 8px; padding: 0 4px; }
     .summary-row strong { color: #fff; font-family: var(--mono); }
-    .link-btn { color: var(--copper); text-decoration: underline; display: flex; align-items: center; gap: 4px; font-size: 11px; }
-    .chevron { width: 12px; height: 12px; transition: transform 0.2s; }
-    .chevron.open { transform: rotate(180deg); }
 
-    /* ---------- Tariff Drawer ---------- */
+    /* ---------- Einstellungs-Knöpfe (Ladestrom / Tarife) ---------- */
+    .settings-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .set-btn {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
+      padding: 8px 10px; border-radius: 12px; min-height: 44px;
+      background: rgba(30, 41, 59, 0.9); border: 1px solid var(--s700);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .set-btn.open { border-color: rgba(200, 131, 73, 0.6); background: rgba(200, 131, 73, 0.12); }
+    .set-title { display: flex; align-items: center; justify-content: space-between; width: 100%; font-size: 11px; font-weight: 600; color: var(--s300); }
+    .set-title .caret { color: var(--copper); font-size: 10px; transition: transform 0.2s; }
+    .set-btn.open .caret { transform: rotate(180deg); }
+    .set-val { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--copper); white-space: nowrap; }
+    #tariffSummary { font-size: 11px; letter-spacing: -0.02em; }
+    .set-val.warn { color: var(--amber400); }
+
+    /* ---------- Drawers ---------- */
     .drawer { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--s800); display: flex; flex-direction: column; gap: 10px; }
     .drawer-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--s400); }
     .drawer-head b { color: var(--copper); }
-    .drawer-amps { padding-top: 10px; border-top: 1px solid rgba(30, 41, 59, 0.8); }
+    .drawer-hint { font-size: 10px; color: var(--s500); line-height: 1.4; }
     .amp-powers { display: flex; justify-content: space-between; font-size: 10px; color: var(--s500); margin-top: 6px; font-family: var(--mono); }
     .amp-powers strong { color: var(--s300); }
+    .amp-presets { display: flex; gap: 6px; }
+    .amp-preset {
+      flex: 1; padding: 6px 0; border-radius: 8px; font-size: 11px; font-weight: 600; font-family: var(--mono);
+      background: var(--s800); color: var(--s300); border: 1px solid var(--s700);
+    }
+    .amp-preset.active { background: var(--copper); color: #000; border-color: var(--copper); }
     .warning { font-size: 10px; line-height: 1.4; color: var(--amber400); margin-top: 6px; }
+    .reset-all { align-self: flex-start; font-size: 11px; color: var(--s400); text-decoration: underline; padding: 4px 0; }
+
+    /* ---------- Ladestart-Planer ---------- */
+    .planner-title { font-family: var(--font-display); font-weight: 700; font-size: 14px; color: #fff; margin-bottom: 10px; }
+    .planner-inputs { display: grid; grid-template-columns: 2fr 3fr; gap: 8px; }
+    .field label { display: block; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--s500); margin: 0 0 3px 2px; }
+    .field input[type=time], .field select {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 38px; color-scheme: dark;
+      font: inherit; font-size: 14px; font-weight: 600; color: var(--s100);
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--s800); border-radius: 10px;
+      padding: 0 10px; outline: none;
+    }
+    .field select { padding-right: 26px; font-size: 13px; }
+    .field input[type=time]:focus, .field select:focus { border-color: rgba(200, 131, 73, 0.6); }
+    .select-wrap { position: relative; }
+    .select-wrap::after {
+      content: ""; position: absolute; right: 10px; top: 50%; width: 6px; height: 6px; pointer-events: none;
+      border-right: 2px solid var(--copper); border-bottom: 2px solid var(--copper);
+      transform: translateY(-70%) rotate(45deg);
+    }
+    .plan-result {
+      margin-top: 10px; padding: 12px; border-radius: 12px;
+      background: rgba(200, 131, 73, 0.12); border: 1px solid rgba(200, 131, 73, 0.4);
+    }
+    .plan-result.late { background: rgba(127, 29, 29, 0.25); border-color: rgba(248, 113, 113, 0.5); }
+    .plan-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .plan-time { font-family: var(--font-display); font-weight: 800; font-size: 26px; line-height: 1.15; color: var(--copper); }
+    .plan-result.late .plan-time { color: var(--red400); }
+    .plan-day { font-size: 12px; font-weight: 600; color: var(--s300); }
+    .plan-sub { margin-top: 4px; font-size: 11px; line-height: 1.5; color: var(--s400); }
+    .plan-sub strong { color: var(--s200); font-weight: 600; }
 
     /* ---------- Filter Chips ---------- */
     .chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; scrollbar-width: none; }
@@ -217,6 +269,7 @@
       background: linear-gradient(180deg, var(--surface), var(--petrol));
       border-color: var(--copper); box-shadow: 0 10px 15px -3px rgba(200, 131, 73, 0.15);
     }
+    .charger-card.pinned { outline: 2px solid rgba(52, 211, 153, 0.55); outline-offset: -1px; }
     .cc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 6px; border: 1px solid; }
     .badge-slate   { background: var(--s800); color: var(--s300); border-color: var(--s700); }
@@ -241,9 +294,15 @@
     .time-box.hpc .time-value { color: var(--copper); }
     .cost-value { font-family: var(--mono); font-weight: 700; font-size: 16px; color: #fff; }
     .right { text-align: right; }
-    .cc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11px; color: var(--s400); border-top: 1px solid rgba(30, 41, 59, 0.8); padding-top: 8px; }
+    .cc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11px; color: var(--s400); border-top: 1px solid rgba(30, 41, 59, 0.8); padding-top: 8px; align-items: center; }
     .cc-stats strong { font-family: var(--mono); color: var(--s200); }
     .cc-stats strong.green { color: var(--em400); }
+    .cc-stats strong.copper { color: var(--copper); }
+    .pin-btn {
+      justify-self: end; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap;
+      background: var(--s800); color: var(--s300); border: 1px solid var(--s700);
+    }
+    .pin-btn.on { background: rgba(2, 44, 34, 0.6); color: var(--em300); border-color: #065f46; cursor: default; }
 
     /* ---------- Chart ---------- */
     .chart-title { font-family: var(--font-display); font-weight: 700; font-size: 16px; color: #fff; }
@@ -274,13 +333,14 @@
       border-top: 1px solid rgba(31, 45, 66, 0.9);
       padding: 10px 16px max(0.6rem, env(safe-area-inset-bottom));
     }
-    .bottom-row { display: flex; align-items: center; justify-content: space-between; }
-    .bottom-row small { display: block; font-size: 10px; color: var(--s400); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-    .bottom-values { display: flex; align-items: baseline; gap: 6px; }
-    .bottom-values .dur { font-family: var(--font-display); font-weight: 900; font-size: 24px; color: var(--copper); }
-    .bottom-values .cost { font-family: var(--mono); font-size: 12px; color: var(--s300); }
+    .bottom-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .bottom-row > div { min-width: 0; }
+    .bottom-row small { display: block; font-size: 10px; color: var(--s400); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bottom-values { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .bottom-values .dur { font-family: var(--font-display); font-weight: 900; font-size: 22px; color: var(--copper); white-space: nowrap; }
+    .bottom-values .cost { font-family: var(--mono); font-size: 12px; color: var(--s300); white-space: nowrap; }
     .reset-btn {
-      padding: 8px 14px; border-radius: 12px; background: var(--copper); color: #000;
+      flex-shrink: 0; padding: 8px 12px; border-radius: 12px; background: var(--copper); color: #000;
       font-family: var(--font-display); font-weight: 700; font-size: 12px;
       box-shadow: 0 4px 6px -1px rgba(200, 131, 73, 0.3);
     }
@@ -342,12 +402,12 @@
         <div class="slider-head">
           <span class="slider-label"><span class="dot amber"></span>Start SoC</span>
           <div class="slider-values">
-            <span class="pill" id="startSocWltp">63 km</span>
-            <span class="pill real" id="startSocReal">49 km</span>
+            <span class="pill"><span class="tag">WLTP</span><span id="startSocWltp">63 km</span></span>
+            <span class="pill real"><span class="tag">real</span><span id="startSocReal">49 km</span></span>
             <span class="soc-value" id="startSocDisplay">10%</span>
           </div>
         </div>
-        <input type="range" id="startSoc" min="0" max="95" value="10" step="1">
+        <input type="range" id="startSoc" min="0" max="95" value="10" step="1" aria-label="Start-Ladestand in Prozent">
       </div>
 
       <!-- Target SoC Slider -->
@@ -355,12 +415,12 @@
         <div class="slider-head">
           <span class="slider-label"><span class="dot green"></span>Ziel SoC</span>
           <div class="slider-values">
-            <span class="pill" id="targetSocWltp">502 km</span>
-            <span class="pill real" id="targetSocReal">388 km</span>
+            <span class="pill"><span class="tag">WLTP</span><span id="targetSocWltp">502 km</span></span>
+            <span class="pill real"><span class="tag">real</span><span id="targetSocReal">388 km</span></span>
             <span class="soc-value copper" id="targetSocDisplay">80%</span>
           </div>
         </div>
-        <input type="range" id="targetSoc" min="5" max="100" value="80" step="1">
+        <input type="range" id="targetSoc" min="5" max="100" value="80" step="1" aria-label="Ziel-Ladestand in Prozent">
       </div>
 
       <!-- Visual Battery Mini-Bar -->
@@ -385,46 +445,89 @@
         </div>
 
         <div class="summary-row">
-          <span>Netto-Bedarf: <strong id="netEnergySummary">55.3 kWh</strong></span>
-          <button class="link-btn" id="tariffToggle">
-            <span>Tarife anpassen</span>
-            <svg id="tariffChevron" class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          <span>Netto-Bedarf: <strong id="netEnergySummary">55,3 kWh</strong></span>
+        </div>
+
+        <!-- Einstellungen: Heim-Ladestrom & Tarife, jeweils mit aktuellem Wert sichtbar -->
+        <div class="settings-row">
+          <button class="set-btn tap-press" id="ampsToggle" aria-expanded="false" aria-controls="ampsDrawer">
+            <span class="set-title"><span>🔌 Heim-Ladestrom</span><span class="caret">▼</span></span>
+            <span class="set-val" id="ampsSummary">16 A · 11,0 kW</span>
+          </button>
+          <button class="set-btn tap-press" id="tariffToggle" aria-expanded="false" aria-controls="tariffDrawer">
+            <span class="set-title"><span>💶 Strompreise</span><span class="caret">▼</span></span>
+            <span class="set-val" id="tariffSummary">0,30 · 0,45 · 0,59 €</span>
           </button>
         </div>
 
-        <!-- Collapsible Tariff Adjustment -->
-        <div id="tariffDrawer" class="drawer" hidden>
+        <!-- Heim-Ladestrom (Ampere) für CEE Blau & Wallbox -->
+        <div id="ampsDrawer" class="drawer" hidden>
           <div>
-            <div class="drawer-head"><span>AC Home:</span><b id="acPriceLabel">0,30 €/kWh</b></div>
-            <input type="range" id="acPrice" min="0.05" max="1.00" value="0.30" step="0.01">
-          </div>
-          <div>
-            <div class="drawer-head"><span>AC öffentlich:</span><b id="acPublicPriceLabel">0,45 €/kWh</b></div>
-            <input type="range" id="acPublicPrice" min="0.10" max="1.00" value="0.45" step="0.01">
-          </div>
-          <div>
-            <div class="drawer-head"><span>DC öffentlich:</span><b id="dcPriceLabel">0,59 €/kWh</b></div>
-            <input type="range" id="dcPrice" min="0.10" max="1.00" value="0.59" step="0.01">
-          </div>
-
-          <!-- Heim-Ladestrom (Ampere) für CEE Blau & Wallbox -->
-          <div class="drawer-amps">
-            <div class="drawer-head"><span>Heim-Ladestrom (CEE Blau / Wallbox):</span><b id="homeAmpsLabel">16 A</b></div>
-            <input type="range" id="homeAmps" min="4" max="16" value="16" step="1">
+            <div class="drawer-head"><span>Ladestrom CEE Blau / Wallbox:</span><b id="homeAmpsLabel">16 A</b></div>
+            <input type="range" id="homeAmps" min="4" max="16" value="16" step="1" aria-label="Heim-Ladestrom in Ampere">
             <div class="amp-powers">
               <span>CEE Blau 1~: <strong id="ceePowerLabel">3,7 kW</strong></span>
               <span>Wallbox 3~: <strong id="wallboxPowerLabel">11,0 kW</strong></span>
             </div>
-            <p id="homeAmpsWarning" class="warning" hidden>
-              ⚠️ Unter 6 A liegt der Strom unter dem Mindest-Ladestrom nach IEC 61851 (Typ 2). Viele Fahrzeuge und Ladeziegel starten dann nicht – die Werte sind rein theoretisch.
-            </p>
           </div>
+          <div class="amp-presets">
+            <button class="amp-preset tap-press" data-amps="6">6 A</button>
+            <button class="amp-preset tap-press" data-amps="8">8 A</button>
+            <button class="amp-preset tap-press" data-amps="10">10 A</button>
+            <button class="amp-preset tap-press" data-amps="13">13 A</button>
+            <button class="amp-preset tap-press" data-amps="16">16 A</button>
+          </div>
+          <p class="drawer-hint">Gilt für die Karten „Camping CEE Blau“ und „Heim-Wallbox“ sowie die AC-Linie in der Ladekurve.</p>
+          <p id="homeAmpsWarning" class="warning" hidden>
+            ⚠️ Unter 6 A liegt der Strom unter dem Mindest-Ladestrom nach IEC 61851 (Typ 2). Viele Fahrzeuge und Ladeziegel starten dann nicht – die Werte sind rein theoretisch.
+          </p>
+        </div>
+
+        <!-- Strompreise -->
+        <div id="tariffDrawer" class="drawer" hidden>
+          <div>
+            <div class="drawer-head"><span>AC Home:</span><b id="acPriceLabel">0,30 €/kWh</b></div>
+            <input type="range" id="acPrice" min="0.05" max="1.00" value="0.30" step="0.01" aria-label="Strompreis zu Hause">
+          </div>
+          <div>
+            <div class="drawer-head"><span>AC öffentlich:</span><b id="acPublicPriceLabel">0,45 €/kWh</b></div>
+            <input type="range" id="acPublicPrice" min="0.10" max="1.00" value="0.45" step="0.01" aria-label="Strompreis AC öffentlich">
+          </div>
+          <div>
+            <div class="drawer-head"><span>DC öffentlich:</span><b id="dcPriceLabel">0,59 €/kWh</b></div>
+            <input type="range" id="dcPrice" min="0.10" max="1.00" value="0.59" step="0.01" aria-label="Strompreis DC öffentlich">
+          </div>
+          <button class="reset-all" id="resetAllBtn">↺ Alle Einstellungen auf Standard zurücksetzen</button>
         </div>
       </div>
     </section>
 
     <!-- TAB 1: CHARGER CARDS -->
     <section id="tabContentChargers" class="stack">
+
+      <!-- Ladestart planen -->
+      <div class="panel">
+        <h3 class="planner-title">🕖 Ladestart planen</h3>
+        <div class="planner-inputs">
+          <div class="field">
+            <label for="departureTime">Abfahrt um</label>
+            <input type="time" id="departureTime" value="07:00">
+          </div>
+          <div class="field">
+            <label for="planCharger">Laden an</label>
+            <div class="select-wrap"><select id="planCharger"></select></div>
+          </div>
+        </div>
+        <div class="plan-result" id="planResult">
+          <span class="micro" id="planLabel">Spätestens anstecken</span>
+          <div class="plan-row">
+            <span class="plan-time" id="planTime">–</span>
+            <span class="plan-day" id="planDay"></span>
+          </div>
+          <p class="plan-sub" id="planSub"></p>
+        </div>
+      </div>
+
       <div class="chips">
         <button class="chip tap-press active" data-filter="all">Alle (7)</button>
         <button class="chip tap-press" data-filter="DC">⚡ DC Schnelllader</button>
@@ -475,22 +578,27 @@
           <div class="tip-title c-sky"><span>🔧</span> Ladestrom reduzieren</div>
           <p>Weniger Ampere schonen Hausinstallation und Sicherung, kosten aber Effizienz: Die Fahrzeugelektronik zieht während des Ladens eine feste Grundlast (~110 W). Je kleiner die Ladeleistung, desto größer deren Anteil – die Verluste steigen spürbar.</p>
         </div>
+
+        <div class="tip">
+          <div class="tip-title c-white"><span>💶</span> Kosten pro 100 km</div>
+          <p>Berechnet mit dem realen Verbrauch (79 kWh netto auf 485 km ≈ 16,3 kWh/100 km), zuzüglich der Ladeverluste des jeweiligen Laders und multipliziert mit dem eingestellten Strompreis.</p>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Fixed iOS Bottom Bar -->
+  <!-- Fixed iOS Bottom Bar: zeigt den angehefteten Lader -->
   <aside class="bottom-bar">
     <div class="wrap bottom-row">
       <div>
-        <small>HPC Ultra-Fast (183 kW)</small>
+        <small id="bottomLabel">📌 HPC 183 kW</small>
         <div class="bottom-values">
-          <span id="quickHpcDuration" class="dur">28 Min.</span>
-          <span id="quickHpcCost" class="cost">~34,16 €</span>
+          <span id="quickDuration" class="dur">28 Min.</span>
+          <span id="quickCost" class="cost">~34,16 €</span>
         </div>
       </div>
-      <button id="resetBtn" class="reset-btn tap-press">10→80% Reset</button>
+      <button id="resetBtn" class="reset-btn tap-press">↺ 10→80%</button>
     </div>
   </aside>
 
@@ -499,12 +607,25 @@
     const BATTERY_NET_KWH = 79.0;
     const RANGE_WLTP_KM = 627.0;
     const RANGE_REAL_KM = 485.0;
+    const REAL_KWH_PER_100KM = BATTERY_NET_KWH / RANGE_REAL_KM * 100;   // ≈ 16,3 kWh netto
 
     // AC Home Current Model
     const AC_PHASE_VOLTAGE = 230;      // V je Phase (3~ = 400V verkettet)
     const OBC_MAX_KW = 11.0;           // On-Board-Lader Limit
     const AC_REF_AMPS = 16;            // Referenzstrom der Basis-Verlustwerte
     const AC_OVERHEAD_KW = 0.11;       // Grundlast Fahrzeugelektronik während AC-Laden
+
+    // Gespeicherte Einstellungen (localStorage)
+    const STORAGE_KEY = 'bornLader.settings.v1';
+    const DEFAULTS = {
+      startSoc: 10, targetSoc: 80,
+      acPrice: 0.30, acPublicPrice: 0.45, dcPrice: 0.59,
+      homeAmps: 16,
+      filter: 'all',
+      pinned: 'dc_hpc',
+      departure: '07:00',
+      planCharger: 'wallbox_11'
+    };
 
     // Realistic MEB 79 kWh Charging Curve
     const dcPowerProfile183 = [
@@ -545,6 +666,7 @@
       {
         id: 'schuko',
         title: 'Schuko Haushaltssteckdose',
+        short: 'Schuko 2,3 kW',
         subtitle: '1-phasig 230V / 10A Notladung',
         badge: 'AC Notladung',
         badgeClass: 'badge-slate',
@@ -557,6 +679,7 @@
       {
         id: 'cee_blue',
         title: 'Camping CEE Blau',
+        short: 'CEE Blau',
         subtitle: '1-phasig 230V / 16A dauerlastsicher',
         badge: 'AC Camping',
         badgeClass: 'badge-blue',
@@ -571,6 +694,7 @@
       {
         id: 'wallbox_11',
         title: 'Heim-Wallbox / CEE Rot 16A',
+        short: 'Heim-Wallbox',
         subtitle: '3-phasig 400V / 16A (AC Optimum)',
         badge: 'AC Optimum',
         badgeClass: 'badge-emerald',
@@ -585,6 +709,7 @@
       {
         id: 'ac_public_11',
         title: 'Öffentliche AC Ladesäule',
+        short: 'AC öffentlich 11 kW',
         subtitle: 'Typ 2 (11 / 22 kW Säule im Stadtgebiet)',
         badge: 'AC Öffentlich',
         badgeClass: 'badge-teal',
@@ -597,6 +722,7 @@
       {
         id: 'dc_50',
         title: 'DC Schnelllader (50 kW)',
+        short: 'DC 50 kW',
         subtitle: 'Triple-Charger / Raststätte / Supermarkt',
         badge: 'DC 50 kW',
         badgeClass: 'badge-slate',
@@ -609,6 +735,7 @@
       {
         id: 'dc_150',
         title: 'DC Schnelllader (150 kW)',
+        short: 'DC 150 kW',
         subtitle: 'Autobahn / EnBW / Aral pulse',
         badge: 'DC 150 kW',
         badgeClass: 'badge-sky',
@@ -621,6 +748,7 @@
       {
         id: 'dc_hpc',
         title: 'DC HPC Ultra-Fast (183 kW)',
+        short: 'HPC 183 kW',
         subtitle: 'Ionity / Fastned / Tesla v4',
         badge: 'CUPRA MAX PEAK',
         badgeClass: 'badge-copper',
@@ -632,6 +760,7 @@
         note: 'Maximaler Peak des Born Endurance mit vorkonditionierter Batterie!'
       }
     ];
+    const chargerById = id => CHARGER_CONFIGS.find(c => c.id === id);
 
     // AC-Leistung aus Phasen × 230V × Ampere (gedeckelt auf 11 kW On-Board)
     function getAcPowerKw(phases, amps) {
@@ -663,8 +792,26 @@
       return v.toFixed(1).replace('.', ',') + ' kW';
     }
 
+    function formatEuro(v) {
+      return v.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    function formatDuration(totalMinutes) {
+      const hours = Math.floor(totalMinutes / 60);
+      const mins = totalMinutes % 60;
+      return hours > 0
+        ? `${hours} Std.${mins > 0 ? ' ' + mins + ' Min.' : ''}`
+        : `${mins} Min.`;
+    }
+
+    function priceFor(charger, prices) {
+      if (charger.tariffType === 'AC_PUBLIC') return prices.acPublic;
+      if (charger.tariffType === 'DC_PUBLIC' || charger.type === 'DC') return prices.dc;
+      return prices.acHome;
+    }
+
     // Calculation Routine
-    function calculateChargerResult(charger, startSoc, targetSoc, acHomePrice, acPublicPrice, dcPrice) {
+    function calculateChargerResult(charger, startSoc, targetSoc, prices) {
       const deltaPercent = targetSoc - startSoc;
       const netKwhNeeded = (deltaPercent / 100) * BATTERY_NET_KWH;
 
@@ -672,14 +819,11 @@
       const grossKwhDrawn = netKwhNeeded / efficiency;
       const lossKwh = grossKwhDrawn - netKwhNeeded;
 
-      let pricePerKwh = acHomePrice;
-      if (charger.tariffType === 'AC_PUBLIC') {
-        pricePerKwh = acPublicPrice;
-      } else if (charger.tariffType === 'DC_PUBLIC' || charger.type === 'DC') {
-        pricePerKwh = dcPrice;
-      }
-
+      const pricePerKwh = priceFor(charger, prices);
       const totalCost = grossKwhDrawn * pricePerKwh;
+
+      // Kosten pro 100 km: realer Verbrauch + Ladeverluste dieses Laders × Tarif
+      const costPer100Km = (REAL_KWH_PER_100KM / efficiency) * pricePerKwh;
 
       let durationHours = 0;
       if (charger.type === 'AC') {
@@ -698,17 +842,12 @@
       }
 
       const totalMinutes = Math.round(durationHours * 60);
-      const hours = Math.floor(totalMinutes / 60);
-      const mins = totalMinutes % 60;
-
-      const durationFormatted = hours > 0
-        ? `${hours} Std.${mins > 0 ? ' ' + mins + ' Min.' : ''}`
-        : `${mins} Min.`;
+      const durationFormatted = formatDuration(totalMinutes);
 
       const wltpGained = deltaPercent * (RANGE_WLTP_KM / 100);
       const kmPerHour = durationHours > 0 ? Math.round(wltpGained / durationHours) : 0;
 
-      return { durationHours, totalMinutes, durationFormatted, netKwhNeeded, grossKwhDrawn, lossKwh, totalCost, kmPerHour };
+      return { durationHours, totalMinutes, durationFormatted, netKwhNeeded, grossKwhDrawn, lossKwh, totalCost, costPer100Km, kmPerHour };
     }
 
     // DOM Elements
@@ -721,8 +860,54 @@
     const homeAmpsSlider = $('homeAmps');
     const chargerCardsContainer = $('chargerCardsContainer');
     const presetButtons = document.querySelectorAll('.preset-btn');
+    const departureInput = $('departureTime');
+    const planChargerSelect = $('planCharger');
 
-    let currentFilter = 'all';
+    let currentFilter = DEFAULTS.filter;
+    let pinnedId = DEFAULTS.pinned;
+
+    // ---------- Einstellungen merken ----------
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...DEFAULTS, ...JSON.parse(raw) } : { ...DEFAULTS };
+      } catch (e) {
+        return { ...DEFAULTS };
+      }
+    }
+
+    function collectSettings() {
+      return {
+        startSoc: parseInt(startSocSlider.value),
+        targetSoc: parseInt(targetSocSlider.value),
+        acPrice: parseFloat(acPriceSlider.value),
+        acPublicPrice: parseFloat(acPublicPriceSlider.value),
+        dcPrice: parseFloat(dcPriceSlider.value),
+        homeAmps: parseInt(homeAmpsSlider.value),
+        filter: currentFilter,
+        pinned: pinnedId,
+        departure: departureInput.value || DEFAULTS.departure,
+        planCharger: planChargerSelect.value
+      };
+    }
+
+    function saveSettings() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collectSettings())); } catch (e) { /* Speicher nicht verfügbar */ }
+    }
+
+    function applySettings(s) {
+      startSocSlider.value = s.startSoc;
+      targetSocSlider.value = s.targetSoc;
+      acPriceSlider.value = s.acPrice;
+      acPublicPriceSlider.value = s.acPublicPrice;
+      dcPriceSlider.value = s.dcPrice;
+      homeAmpsSlider.value = s.homeAmps;
+      currentFilter = ['all', 'AC', 'DC'].includes(s.filter) ? s.filter : DEFAULTS.filter;
+      pinnedId = chargerById(s.pinned) ? s.pinned : DEFAULTS.pinned;
+      departureInput.value = /^\d{2}:\d{2}$/.test(s.departure) ? s.departure : DEFAULTS.departure;
+      planChargerSelect.value = chargerById(s.planCharger) ? s.planCharger : DEFAULTS.planCharger;
+      document.querySelectorAll('.chip').forEach(chip => chip.classList.toggle('active', chip.dataset.filter === currentFilter));
+    }
 
     // ---------- Tab Navigation ----------
     const TAB_SECTIONS = { chargers: 'tabContentChargers', curve: 'tabContentCurve', info: 'tabContentInfo' };
@@ -745,11 +930,17 @@
       updateAll();
     }
 
-    // ---------- Tariff Drawer ----------
-    function toggleTariffs() {
-      const drawer = $('tariffDrawer');
-      drawer.hidden = !drawer.hidden;
-      $('tariffChevron').classList.toggle('open', !drawer.hidden);
+    // ---------- Drawers (Ladestrom / Strompreise) – immer nur einer offen ----------
+    const DRAWERS = { amps: ['ampsDrawer', 'ampsToggle'], tariff: ['tariffDrawer', 'tariffToggle'] };
+
+    function toggleDrawer(name) {
+      const willOpen = $(DRAWERS[name][0]).hidden;
+      Object.entries(DRAWERS).forEach(([key, [drawerId, btnId]]) => {
+        const open = key === name && willOpen;
+        $(drawerId).hidden = !open;
+        $(btnId).classList.toggle('open', open);
+        $(btnId).setAttribute('aria-expanded', open);
+      });
     }
 
     // ---------- Scenario Presets ----------
@@ -783,22 +974,91 @@
       }
     }
 
-    // ---------- Charger Cards ----------
-    function updateChargerCards(startSoc, targetSoc, acHomePrice, acPublicPrice, dcPrice, homeAmps) {
-      // Bottom bar: HPC always, regardless of filter
-      const hpcConfig = CHARGER_CONFIGS.find(c => c.id === 'dc_hpc');
-      const hpcRes = calculateChargerResult(hpcConfig, startSoc, targetSoc, acHomePrice, acPublicPrice, dcPrice);
-      $('quickHpcDuration').textContent = hpcRes.durationFormatted;
-      $('quickHpcCost').textContent = `~${hpcRes.totalCost.toFixed(2).replace('.', ',')} €`;
+    // ---------- Untere Leiste: angehefteter Lader ----------
+    function updateBottomBar(startSoc, targetSoc, prices, homeAmps) {
+      const charger = getEffectiveCharger(chargerById(pinnedId), homeAmps);
+      const res = calculateChargerResult(charger, startSoc, targetSoc, prices);
+      const powerHint = charger.type === 'AC' ? ` · ${formatKw(charger.maxPowerKw)}` : '';
+      $('bottomLabel').textContent = `📌 ${charger.short}${powerHint}`;
+      $('quickDuration').textContent = res.durationFormatted;
+      $('quickCost').textContent = `~${formatEuro(res.totalCost)}`;
+    }
 
+    function pinCharger(id) {
+      if (!chargerById(id)) return;
+      pinnedId = id;
+      updateAll();
+    }
+
+    // ---------- Ladestart planen ----------
+    function fillPlanChargerSelect() {
+      planChargerSelect.innerHTML = CHARGER_CONFIGS
+        .map(c => `<option value="${c.id}">${c.short}</option>`).join('');
+      planChargerSelect.value = DEFAULTS.planCharger;
+    }
+
+    function formatClock(d) {
+      return d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function dayWord(d, now) {
+      const a = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const b = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const diff = Math.round((b - a) / 86400000);
+      if (diff === 0) return 'heute';
+      if (diff === 1) return 'morgen';
+      if (diff === 2) return 'übermorgen';
+      return d.toLocaleDateString('de-DE', { weekday: 'long' });
+    }
+
+    function updatePlanner(startSoc, targetSoc, prices, homeAmps) {
+      const now = new Date();
+      const [h, m] = (departureInput.value || DEFAULTS.departure).split(':').map(Number);
+
+      // Nächste Abfahrt zu dieser Uhrzeit (heute, sonst morgen)
+      const departure = new Date(now);
+      departure.setHours(h, m, 0, 0);
+      if (departure <= now) departure.setDate(departure.getDate() + 1);
+
+      const charger = getEffectiveCharger(chargerById(planChargerSelect.value) || chargerById(DEFAULTS.planCharger), homeAmps);
+      const res = calculateChargerResult(charger, startSoc, targetSoc, prices);
+      const plugIn = new Date(departure.getTime() - res.totalMinutes * 60000);
+      const depText = `${dayWord(departure, now)} ${formatClock(departure)}`;
+      const box = $('planResult');
+
+      if (plugIn >= now) {
+        box.classList.remove('late');
+        $('planLabel').textContent = 'Spätestens anstecken';
+        $('planTime').textContent = formatClock(plugIn);
+        $('planDay').textContent = dayWord(plugIn, now);
+        $('planSub').innerHTML =
+          `${startSoc}→${targetSoc}% an ${charger.short} dauert <strong>${res.durationFormatted}</strong> · ` +
+          `Abfahrt ${depText} · ${formatEuro(res.totalCost)}. Plane im Winter etwas Puffer ein.`;
+      } else {
+        const ready = new Date(now.getTime() + res.totalMinutes * 60000);
+        const lateMin = Math.round((ready - departure) / 60000);
+        box.classList.add('late');
+        $('planLabel').textContent = 'Zu knapp – jetzt angesteckt fertig um';
+        $('planTime').textContent = formatClock(ready);
+        $('planDay').textContent = dayWord(ready, now);
+        $('planSub').innerHTML =
+          `${startSoc}→${targetSoc}% an ${charger.short} dauert <strong>${res.durationFormatted}</strong> – ` +
+          `das sind <strong>${formatDuration(lateMin)}</strong> nach der Abfahrt (${depText}). ` +
+          `Wähle einen schnelleren Lader, mehr Ampere oder ein niedrigeres Ziel.`;
+      }
+    }
+
+    // ---------- Charger Cards ----------
+    function updateChargerCards(startSoc, targetSoc, prices, homeAmps) {
       const filtered = CHARGER_CONFIGS.filter(c => currentFilter === 'all' || c.type === currentFilter);
 
       chargerCardsContainer.innerHTML = filtered.map(baseCharger => {
         const charger = getEffectiveCharger(baseCharger, homeAmps);
-        const res = calculateChargerResult(charger, startSoc, targetSoc, acHomePrice, acPublicPrice, dcPrice);
+        const res = calculateChargerResult(charger, startSoc, targetSoc, prices);
         const isHpc = !!charger.isHpc;
         const isDC = charger.type === 'DC';
         const isThrottled = charger.ampAdjustable && charger.amps < AC_REF_AMPS;
+        const isPinned = charger.id === pinnedId;
 
         const powerLabel = isDC ? `⚡ ${charger.maxPowerKw} kW Peak` : `${formatKw(charger.maxPowerKw)} AC`;
         const ampChip = charger.ampAdjustable
@@ -806,7 +1066,7 @@
           : '';
 
         return `
-          <div class="charger-card ${isHpc ? 'hpc' : ''}">
+          <div class="charger-card ${isHpc ? 'hpc' : ''} ${isPinned ? 'pinned' : ''}">
             <div class="cc-top">
               <span class="badge ${charger.badgeClass}">${charger.badge}</span>
               <span class="cc-power ${isDC ? 'dc' : ''}">${powerLabel}${ampChip}</span>
@@ -820,12 +1080,16 @@
               </div>
               <div class="right">
                 <span class="micro">Kosten</span>
-                <div class="cost-value">${res.totalCost.toFixed(2).replace('.', ',')} €</div>
+                <div class="cost-value">${formatEuro(res.totalCost)}</div>
               </div>
             </div>
             <div class="cc-stats">
-              <div>Strom: <strong>${res.grossKwhDrawn.toFixed(1)} kWh</strong> (inkl. ${formatPercent(charger.lossPercent)}%)</div>
+              <div>Strom: <strong>${res.grossKwhDrawn.toFixed(1).replace('.', ',')} kWh</strong> (inkl. ${formatPercent(charger.lossPercent)}%)</div>
               <div class="right">Tempo: <strong class="green">+${res.kmPerHour} km/h</strong></div>
+              <div>Pro 100 km (real): <strong class="copper">${formatEuro(res.costPer100Km)}</strong></div>
+              <button class="pin-btn tap-press ${isPinned ? 'on' : ''}" data-pin="${charger.id}" ${isPinned ? 'aria-pressed="true"' : 'aria-pressed="false"'}>
+                ${isPinned ? '📌 In der Leiste' : '📌 Unten anzeigen'}
+              </button>
             </div>
           </div>`;
       }).join('');
@@ -927,10 +1191,13 @@
 
       const startSoc = parseInt(startSocSlider.value);
       const targetSoc = parseInt(targetSocSlider.value);
-      const acHomePrice = parseFloat(acPriceSlider.value);
-      const acPublicPrice = parseFloat(acPublicPriceSlider.value);
-      const dcPrice = parseFloat(dcPriceSlider.value);
+      const prices = {
+        acHome: parseFloat(acPriceSlider.value),
+        acPublic: parseFloat(acPublicPriceSlider.value),
+        dc: parseFloat(dcPriceSlider.value)
+      };
       const homeAmps = parseInt(homeAmpsSlider.value);
+      const euro2 = v => v.toFixed(2).replace('.', ',');
 
       $('startSocDisplay').textContent = startSoc + '%';
       $('targetSocDisplay').textContent = targetSoc + '%';
@@ -941,9 +1208,10 @@
       $('targetSocWltp').textContent = `${Math.round((targetSoc / 100) * RANGE_WLTP_KM)} km`;
       $('targetSocReal').textContent = `${Math.round((targetSoc / 100) * RANGE_REAL_KM)} km`;
 
-      $('acPriceLabel').textContent = acHomePrice.toFixed(2).replace('.', ',') + ' €/kWh';
-      $('acPublicPriceLabel').textContent = acPublicPrice.toFixed(2).replace('.', ',') + ' €/kWh';
-      $('dcPriceLabel').textContent = dcPrice.toFixed(2).replace('.', ',') + ' €/kWh';
+      $('acPriceLabel').textContent = euro2(prices.acHome) + ' €/kWh';
+      $('acPublicPriceLabel').textContent = euro2(prices.acPublic) + ' €/kWh';
+      $('dcPriceLabel').textContent = euro2(prices.dc) + ' €/kWh';
+      $('tariffSummary').textContent = `${euro2(prices.acHome)} · ${euro2(prices.acPublic)} · ${euro2(prices.dc)} €`;
 
       // Ampere-Labels
       const wallboxKw = getAcPowerKw(3, homeAmps);
@@ -951,6 +1219,9 @@
       $('ceePowerLabel').textContent = formatKw(getAcPowerKw(1, homeAmps));
       $('wallboxPowerLabel').textContent = formatKw(wallboxKw);
       $('homeAmpsWarning').hidden = homeAmps >= 6;
+      $('ampsSummary').textContent = `${homeAmps} A · ${formatKw(wallboxKw)}`;
+      $('ampsSummary').classList.toggle('warn', homeAmps < AC_REF_AMPS);
+      document.querySelectorAll('.amp-preset').forEach(btn => btn.classList.toggle('active', parseInt(btn.dataset.amps) === homeAmps));
       $('acCurveLegend').textContent = `Heim-Wallbox ${formatKw(wallboxKw)} (${homeAmps} A, max. 11 kW On-Board)`;
 
       // Delta Calculations
@@ -960,24 +1231,53 @@
       $('batteryStartSegment').style.width = startSoc + '%';
       $('batteryDeltaSegment').style.width = deltaPercent + '%';
       $('deltaPercentDisplay').textContent = deltaPercent;
-      $('netEnergySummary').textContent = `${netKwh.toFixed(1)} kWh`;
+      $('netEnergySummary').textContent = `${netKwh.toFixed(1).replace('.', ',')} kWh`;
       $('rangeWltpGained').textContent = Math.round(deltaPercent * (RANGE_WLTP_KM / 100));
       $('rangeRealGained').textContent = Math.round(deltaPercent * (RANGE_REAL_KM / 100));
 
-      updateChargerCards(startSoc, targetSoc, acHomePrice, acPublicPrice, dcPrice, homeAmps);
+      updateBottomBar(startSoc, targetSoc, prices, homeAmps);
+      updatePlanner(startSoc, targetSoc, prices, homeAmps);
+      updateChargerCards(startSoc, targetSoc, prices, homeAmps);
       updateChart(startSoc, targetSoc, homeAmps);
+
+      saveSettings();
     }
 
     // ---------- Event Wiring ----------
     document.querySelectorAll('.seg-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
     document.querySelectorAll('.chip').forEach(chip => chip.addEventListener('click', () => filterChargers(chip.dataset.filter)));
     presetButtons.forEach(btn => btn.addEventListener('click', () => setScenario(parseInt(btn.dataset.start), parseInt(btn.dataset.target))));
-    $('tariffToggle').addEventListener('click', toggleTariffs);
+    $('ampsToggle').addEventListener('click', () => toggleDrawer('amps'));
+    $('tariffToggle').addEventListener('click', () => toggleDrawer('tariff'));
     $('resetBtn').addEventListener('click', () => { setScenario(10, 80); switchTab('chargers'); });
+
+    document.querySelectorAll('.amp-preset').forEach(btn => btn.addEventListener('click', () => {
+      homeAmpsSlider.value = btn.dataset.amps;
+      updateAll();
+    }));
+
+    $('resetAllBtn').addEventListener('click', () => {
+      applySettings(DEFAULTS);
+      updateAll();
+    });
+
+    chargerCardsContainer.addEventListener('click', evt => {
+      const btn = evt.target.closest('[data-pin]');
+      if (btn) pinCharger(btn.dataset.pin);
+    });
+
+    departureInput.addEventListener('change', updateAll);
+    planChargerSelect.addEventListener('change', updateAll);
 
     [startSocSlider, targetSocSlider, acPriceSlider, acPublicPriceSlider, dcPriceSlider, homeAmpsSlider]
       .forEach(slider => slider.addEventListener('input', updateAll));
 
+    // Uhrzeit im Planer aktuell halten
+    setInterval(updateAll, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) updateAll(); });
+
+    fillPlanChargerSelect();
+    applySettings(loadSettings());
     initChart();
     updateAll();
   </script>
