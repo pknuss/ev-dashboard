@@ -1,2 +1,3 @@
 # ev-dashboard
-Useful Dashboards for EVs
+EV Charging Dashboard
+Link: https://pknuss.github.io/ev-dashboard/
