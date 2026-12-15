@@ -12,6 +12,12 @@
   <meta name="apple-mobile-web-app-title" content="Born Lader">
   <meta name="theme-color" content="#080c14">
   <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Home-Bildschirm: App-Icon, Manifest (Service Worker wird unten im Script registriert) -->
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
 
   <!-- Keine externen Abhängigkeiten: eigenes CSS + eigenes SVG-Diagramm (offline-fähig) -->
   <style>
@@ -50,7 +56,6 @@
         radial-gradient(circle at 50% 0%, rgba(200, 131, 73, 0.12) 0%, transparent 60%),
         radial-gradient(circle at 50% 100%, rgba(15, 23, 42, 0.8) 0%, transparent 60%);
       background-attachment: fixed;
-      padding-top: env(safe-area-inset-top);
       padding-bottom: calc(env(safe-area-inset-bottom) + 84px);
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
@@ -71,8 +76,29 @@
       background: rgba(11, 17, 30, 0.85);
       -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(31, 45, 66, 0.7);
-      padding: 12px 16px;
+      /* Safe Area im Header selbst, damit er im Vollbild-Modus nicht unter die Statusleiste rutscht */
+      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      transition: padding 0.2s ease;
     }
+
+    /* ---------- Kompakter Header beim Scrollen ---------- */
+    .logo, .logo svg { transition: width 0.2s ease, height 0.2s ease; }
+    .brand-sub, .peak small { max-height: 16px; overflow: hidden; transition: max-height 0.2s ease, opacity 0.2s ease; }
+    .brand-name strong { transition: font-size 0.2s ease; }
+    .peak-window { display: none; font-family: var(--font-display); font-weight: 800; font-size: 14px; color: var(--copper); }
+    .seg-btn { transition: background 0.15s, color 0.15s, padding 0.2s ease; }
+    .segmented { transition: margin-top 0.2s ease; }
+
+    .header.compact { padding: calc(6px + env(safe-area-inset-top)) 16px 6px; }
+    .header.compact .logo { width: 24px; height: 24px; }
+    .header.compact .logo svg { width: 12px; height: 12px; }
+    .header.compact .brand-name strong { font-size: 14px; }
+    .header.compact .brand-sub,
+    .header.compact .peak small { max-height: 0; opacity: 0; }
+    .header.compact .peak-main { display: none; }
+    .header.compact .peak-window { display: inline; }
+    .header.compact .segmented { margin-top: 6px; }
+    .header.compact .seg-btn { padding: 3px 0; }
     .header-row { display: flex; align-items: center; justify-content: space-between; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .logo {
@@ -350,7 +376,7 @@
 <body>
 
   <!-- iOS Header Bar -->
-  <header class="header">
+  <header class="header" id="appHeader">
     <div class="wrap header-row">
       <div class="brand">
         <div class="logo">
@@ -371,7 +397,8 @@
       </div>
       <div class="peak">
         <small>DC Peak</small>
-        <span>183 kW</span>
+        <span class="peak-main">183 kW</span>
+        <span class="peak-window" id="headerWindow">10→80%</span>
       </div>
     </div>
 
@@ -1200,6 +1227,7 @@
       const euro2 = v => v.toFixed(2).replace('.', ',');
 
       $('startSocDisplay').textContent = startSoc + '%';
+      $('headerWindow').textContent = `${startSoc}→${targetSoc}%`;
       $('targetSocDisplay').textContent = targetSoc + '%';
       updatePresetHighlight(startSoc, targetSoc);
 
@@ -1275,6 +1303,28 @@
     // Uhrzeit im Planer aktuell halten
     setInterval(updateAll, 60000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) updateAll(); });
+
+    // ---------- Kompakter Header ----------
+    // Hysterese (ein bei 56 px, aus bei 8 px), damit der Header beim Verkleinern nicht flackert.
+    const appHeader = $('appHeader');
+    let headerTicking = false;
+    function updateHeaderSize() {
+      const y = window.scrollY;
+      if (y > 56) appHeader.classList.add('compact');
+      else if (y < 8) appHeader.classList.remove('compact');
+      headerTicking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!headerTicking) { headerTicking = true; requestAnimationFrame(updateHeaderSize); }
+    }, { passive: true });
+
+    // ---------- Offline-Betrieb (Service Worker) ----------
+    // Nur über http(s), z. B. GitHub Pages. Lokal aus der Dateien-App (file://) wird er übersprungen.
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => { /* ohne Offline-Cache weiterarbeiten */ });
+      });
+    }
 
     fillPlanChargerSelect();
     applySettings(loadSettings());
