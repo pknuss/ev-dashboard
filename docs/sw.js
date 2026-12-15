@@ -1,6 +1,6 @@
 // Service Worker für den Born Lader: macht das Dashboard offline nutzbar.
 // Bei jeder neuen Version die Nummer erhöhen, damit alte Caches gelöscht werden.
-const CACHE = 'born-lader-v1';
+const CACHE = 'born-lader-v2';
 
 const FILES = [
   './',

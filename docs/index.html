@@ -99,8 +99,82 @@
     .header.compact .peak-window { display: inline; }
     .header.compact .segmented { margin-top: 6px; }
     .header.compact .seg-btn { padding: 3px 0; }
-    .header-row { display: flex; align-items: center; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .header.compact .car-row { max-height: 0; opacity: 0; margin-top: 0; }
+
+    /* ---------- Fahrzeugauswahl ---------- */
+    .car-row {
+      margin-top: 10px; display: flex; gap: 6px; align-items: center;
+      max-height: 48px; overflow: hidden; transition: max-height 0.2s ease, opacity 0.2s ease, margin-top 0.2s ease;
+    }
+    .car-row .select-wrap { flex: 1; min-width: 0; }
+    .car-row select {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 36px;
+      font: inherit; font-size: 13px; font-weight: 600; color: var(--s100);
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--s800); border-radius: 10px;
+      padding: 0 28px 0 10px; outline: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .car-row select:focus { border-color: rgba(200, 131, 73, 0.6); }
+    .icon-btn {
+      flex-shrink: 0; height: 36px; padding: 0 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      background: rgba(30, 41, 59, 0.9); border: 1px solid var(--s700); color: var(--copper);
+    }
+
+    /* ---------- Formular "Auto anlegen" ---------- */
+    .sheet-backdrop {
+      position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center;
+      background: rgba(2, 6, 23, 0.75); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    }
+    .sheet {
+      width: 100%; max-width: 28rem; max-height: 92vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      background: var(--surface); border: 1px solid var(--border); border-bottom: 0; border-radius: 20px 20px 0 0;
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+      box-shadow: 0 -20px 40px rgba(0,0,0,0.5);
+      -webkit-user-select: text; user-select: text;
+    }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .sheet-head h3 { font-family: var(--font-display); font-weight: 700; font-size: 17px; color: #fff; }
+    .sheet-close { font-size: 13px; color: var(--s400); padding: 6px 2px; }
+    .sheet-intro { font-size: 11px; line-height: 1.5; color: var(--s400); margin-bottom: 12px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--s400); margin: 0 0 4px 2px; }
+    .form-field label .u { color: var(--copper); text-transform: none; letter-spacing: 0; }
+    .form-field input, .form-field select {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 42px; color-scheme: dark;
+      font: inherit; font-size: 16px; font-weight: 600; color: var(--s100);
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--s700); border-radius: 10px;
+      padding: 0 10px; outline: none;
+    }
+    .form-field input::placeholder { color: var(--s600); font-weight: 500; }
+    .form-field input:focus, .form-field select:focus { border-color: rgba(200, 131, 73, 0.7); }
+    .form-field .hint { font-size: 10px; color: var(--s500); margin: 3px 0 0 2px; line-height: 1.35; }
+    .form-field .err { font-size: 10px; color: var(--red400); margin: 3px 0 0 2px; line-height: 1.35; }
+    .form-field.invalid input, .form-field.invalid select { border-color: rgba(248, 113, 113, 0.8); }
+    .form-note {
+      margin-top: 12px; padding: 10px; border-radius: 10px; font-size: 11px; line-height: 1.5;
+      background: var(--s900); border: 1px solid var(--s800); color: var(--s400);
+    }
+    .sheet-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .btn { flex: 1; height: 44px; border-radius: 12px; font-family: var(--font-display); font-weight: 700; font-size: 14px; }
+    .btn-primary { background: var(--copper); color: #000; }
+    .btn-secondary { background: var(--s800); color: var(--s200); border: 1px solid var(--s700); }
+    .btn-danger { margin-top: 10px; width: 100%; flex: none; background: transparent; color: var(--red400); border: 1px solid rgba(248, 113, 113, 0.4); }
+
+    /* ---------- Fahrzeugdaten (Info-Reiter) ---------- */
+    .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .spec { background: var(--s900); border: 1px solid var(--s800); border-radius: 10px; padding: 8px 10px; }
+    .spec small { display: block; font-size: 10px; color: var(--s400); font-weight: 500; }
+    .spec strong { display: block; font-family: var(--mono); font-size: 13px; color: #fff; margin-top: 2px; }
+    .spec strong.copper { color: var(--copper); }
+    .spec strong.green { color: var(--em400); }
+    .info-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .source { font-size: 10px; color: var(--s500); line-height: 1.5; }
+    .chart-note { margin-top: 8px; font-size: 10px; line-height: 1.5; color: var(--s500); }
+    .header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand > div:last-child, .brand-name { min-width: 0; }
+    .brand-name strong, .brand-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .logo, .year-pill, .peak { flex-shrink: 0; }
     .logo {
       width: 32px; height: 32px; border-radius: 8px; padding: 2px;
       background: linear-gradient(135deg, var(--copper), var(--copper-dark));
@@ -389,17 +463,23 @@
         </div>
         <div>
           <div class="brand-name">
-            <strong>CUPRA BORN</strong>
-            <span class="year-pill">2026</span>
+            <strong id="carTitle">CUPRA BORN ENDURANCE</strong>
+            <span class="year-pill" id="carArchPill">400V</span>
           </div>
-          <div class="brand-sub">Endurance • 79 kWh Netto</div>
+          <div class="brand-sub" id="carSubtitle">79 kWh netto · 627 km WLTP</div>
         </div>
       </div>
       <div class="peak">
         <small>DC Peak</small>
-        <span class="peak-main">183 kW</span>
+        <span class="peak-main" id="headerPeak">183 kW</span>
         <span class="peak-window" id="headerWindow">10→80%</span>
       </div>
+    </div>
+
+    <!-- Fahrzeugauswahl -->
+    <div class="wrap car-row">
+      <div class="select-wrap"><select id="carSelect" aria-label="Fahrzeug wählen"></select></div>
+      <button class="icon-btn tap-press" id="editCarBtn" hidden>✎ Bearbeiten</button>
     </div>
 
     <!-- Native-like iOS Segmented View Switch -->
@@ -407,7 +487,7 @@
       <div class="segmented">
         <button class="seg-btn active" data-tab="chargers">⚡ Lader</button>
         <button class="seg-btn" data-tab="curve">📈 Kurve</button>
-        <button class="seg-btn" data-tab="info">ℹ️ Born Info</button>
+        <button class="seg-btn" data-tab="info">ℹ️ Auto-Info</button>
       </div>
     </div>
   </header>
@@ -566,8 +646,8 @@
     <!-- TAB 2: CHARGING CURVE -->
     <section id="tabContentCurve" hidden>
       <div class="panel">
-        <h3 class="chart-title">Cupra Born Ladekurve</h3>
-        <p class="chart-sub">183 kW Peak bis ~28% SoC mit temperaturgeführtem BMS</p>
+        <h3 class="chart-title" id="chartTitle">Ladekurve</h3>
+        <p class="chart-sub" id="chartSub">–</p>
 
         <div class="chart-box" id="chartBox">
           <svg id="chargingCurveChart" viewBox="0 0 340 250" role="img" aria-label="Ladekurve: Ladeleistung in kW über dem Ladestand in Prozent"></svg>
@@ -576,40 +656,25 @@
 
         <div class="legend">
           <div><span class="swatch" style="background: var(--copper)"></span><span>Hervorgehobener Bereich: Dein gewähltes SoC-Fenster</span></div>
-          <div><span class="swatch" style="background: var(--sky400)"></span><span id="acCurveLegend">Heim-Wallbox 11.0 kW (16 A, max. 11 kW On-Board)</span></div>
+          <div><span class="swatch" style="background: var(--sky400)"></span><span id="acCurveLegend">Heim-Wallbox</span></div>
         </div>
+        <p class="chart-note" id="chartNote"></p>
       </div>
     </section>
 
-    <!-- TAB 3: PRAXIS WISSEN -->
+    <!-- TAB 3: AUTO-INFO -->
     <section id="tabContentInfo" hidden>
       <div class="panel stack">
-        <h3 class="chart-title">Praxis-Tipps Born 2026</h3>
-
-        <div class="tip">
-          <div class="tip-title c-copper"><span>⚡</span> Warum keine 22 kW AC?</div>
-          <p>Der Cupra Born verfügt über einen internen 11 kW On-Board Lader (3×16A). An einer 22 kW Wallbox (32A) lädt das Fahrzeug aus Sicherheits- und Bauteilgründen mit maximal 11 kW.</p>
+        <div class="info-head">
+          <h3 class="chart-title" id="infoTitle">Fahrzeugdaten</h3>
+          <button class="icon-btn tap-press" id="infoEditBtn" hidden>✎ Bearbeiten</button>
         </div>
-
-        <div class="tip">
-          <div class="tip-title c-green"><span>❄️</span> Vorkonditionierung 2026</div>
-          <p>Im Modelljahr 2026 wärmt der Born die Batterie bei aktiviertem Navigationsziel oder per manuellem Button im Infotainment vor, um auch im Winter sofort 183 kW Ladepeak zu erreichen.</p>
-        </div>
-
-        <div class="tip">
-          <div class="tip-title c-white"><span>⏱️</span> 10% → 80% Taktik</div>
-          <p>Von 10% auf 80% vergehen nur 28 Minuten. Für die letzten 20% drosselt das System die Leistung stark ab – auf Langstrecke spart ein Zwischenstopp bei 80% spürbar Reisezeit.</p>
-        </div>
-
-        <div class="tip">
-          <div class="tip-title c-sky"><span>🔧</span> Ladestrom reduzieren</div>
-          <p>Weniger Ampere schonen Hausinstallation und Sicherung, kosten aber Effizienz: Die Fahrzeugelektronik zieht während des Ladens eine feste Grundlast (~110 W). Je kleiner die Ladeleistung, desto größer deren Anteil – die Verluste steigen spürbar.</p>
-        </div>
-
-        <div class="tip">
-          <div class="tip-title c-white"><span>💶</span> Kosten pro 100 km</div>
-          <p>Berechnet mit dem realen Verbrauch (79 kWh netto auf 485 km ≈ 16,3 kWh/100 km), zuzüglich der Ladeverluste des jeweiligen Laders und multipliziert mit dem eingestellten Strompreis.</p>
-        </div>
+        <div class="spec-grid" id="specGrid"></div>
+        <p class="source" id="specSource"></p>
+      </div>
+      <div class="panel stack" style="margin-top: 16px;">
+        <h3 class="chart-title" id="tipsTitle">Praxis-Tipps</h3>
+        <div id="tipsContainer" class="stack"></div>
       </div>
     </section>
 
@@ -629,22 +694,56 @@
     </div>
   </aside>
 
+
+  <!-- Formular: eigenes Auto anlegen / bearbeiten -->
+  <div class="sheet-backdrop" id="carSheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="carFormTitle">
+      <div class="sheet-head">
+        <h3 id="carFormTitle">Neues Auto anlegen</h3>
+        <button class="sheet-close" id="carFormClose">Abbrechen</button>
+      </div>
+      <p class="sheet-intro">Werte findest du im Datenblatt oder auf ev-database.org. Aus DC-Spitzenleistung und Ladezeit 10→80 % berechnet das Dashboard eine Näherung der Ladekurve.</p>
+      <form id="carForm" novalidate>
+        <div class="form-grid" id="carFormFields"></div>
+        <p class="form-note" id="carFormNote" hidden></p>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-secondary" id="carFormCancel">Abbrechen</button>
+          <button type="submit" class="btn btn-primary" id="carFormSave">Speichern</button>
+        </div>
+        <button type="button" class="btn btn-danger" id="carFormDelete" hidden>Auto löschen</button>
+      </form>
+    </div>
+  </div>
+
   <script>
-    // Vehicle Constants: Cupra Born Endurance 2026
-    const BATTERY_NET_KWH = 79.0;
-    const RANGE_WLTP_KM = 627.0;
-    const RANGE_REAL_KM = 485.0;
-    const REAL_KWH_PER_100KM = BATTERY_NET_KWH / RANGE_REAL_KM * 100;   // ≈ 16,3 kWh netto
+    // =====================================================================
+    // FAHRZEUGE
+    //   kwh   = nutzbare Batteriekapazität netto      wltp / real = Reichweiten (km)
+    //   obc   = AC-Lader im Auto (kW), ph = Phasen    peak = DC-Spitzenleistung (kW)
+    //   t1080 = DC-Ladezeit 10→80 % (Min.)            arch = Systemspannung (optional)
+    //   curve = (optional) gemessene Stützpunkte; sonst aus peak + t1080 modelliert
+    // =====================================================================
+    const BUILTIN_CARS = [
+      {
+        id: 'cupra-born-end', name: 'Cupra Born Endurance', builtin: true,
+        kwh: 79.0, wltp: 627, real: 485, obc: 11, ph: 3, peak: 183, t1080: 28, arch: 400,
+        // Realistische MEB-79-kWh-Ladekurve
+        curve: [[0,130],[5,165],[10,183],[20,183],[28,180],[35,160],[45,140],[55,120],[65,95],[75,72],[80,52],[85,36],[90,24],[95,15],[100,8]]
+      }
+    ];
+    const DEFAULT_CAR_ID = 'cupra-born-end';
+    const CARS_KEY = 'bornLader.cars.v1';
 
     // AC Home Current Model
     const AC_PHASE_VOLTAGE = 230;      // V je Phase (3~ = 400V verkettet)
-    const OBC_MAX_KW = 11.0;           // On-Board-Lader Limit
     const AC_REF_AMPS = 16;            // Referenzstrom der Basis-Verlustwerte
     const AC_OVERHEAD_KW = 0.11;       // Grundlast Fahrzeugelektronik während AC-Laden
+    const HPC_LOSS_PERCENT = 4.5;
 
     // Gespeicherte Einstellungen (localStorage)
     const STORAGE_KEY = 'bornLader.settings.v1';
     const DEFAULTS = {
+      carId: DEFAULT_CAR_ID,
       startSoc: 10, targetSoc: 80,
       acPrice: 0.30, acPublicPrice: 0.45, dcPrice: 0.59,
       homeAmps: 16,
@@ -654,181 +753,171 @@
       planCharger: 'wallbox_11'
     };
 
-    // Realistic MEB 79 kWh Charging Curve
-    const dcPowerProfile183 = [
-      { soc: 0,  kw: 130 },
-      { soc: 5,  kw: 165 },
-      { soc: 10, kw: 183 },
-      { soc: 20, kw: 183 },
-      { soc: 28, kw: 180 },
-      { soc: 35, kw: 160 },
-      { soc: 45, kw: 140 },
-      { soc: 55, kw: 120 },
-      { soc: 65, kw: 95 },
-      { soc: 75, kw: 72 },
-      { soc: 80, kw: 52 },
-      { soc: 85, kw: 36 },
-      { soc: 90, kw: 24 },
-      { soc: 95, kw: 15 },
-      { soc: 100, kw: 8 }
-    ];
+    // ---------- Eigene Autos laden / speichern ----------
+    function loadCustomCars() {
+      try {
+        const list = JSON.parse(localStorage.getItem(CARS_KEY) || '[]');
+        return Array.isArray(list) ? list.filter(c => c && c.id && c.name && c.kwh > 0 && c.peak > 0) : [];
+      } catch (e) { return []; }
+    }
+    function saveCustomCars() {
+      try { localStorage.setItem(CARS_KEY, JSON.stringify(customCars)); } catch (e) { /* Speicher nicht verfügbar */ }
+    }
+    let customCars = loadCustomCars();
+    const allCars = () => [...BUILTIN_CARS, ...customCars];
+    const carById = id => allCars().find(c => c.id === id);
+
+    let car = BUILTIN_CARS[0];   // aktuell gewähltes Auto
+    let carCurve = [];           // DC-Leistung je 1 % SoC (Index 0..100)
+
+    // ---------- Ladekurve ----------
+    function interpolatePoints(points) {
+      const out = [];
+      for (let s = 0; s <= 100; s++) {
+        let kw = points[points.length - 1][1];
+        for (let i = 0; i < points.length - 1; i++) {
+          const [s1, k1] = points[i], [s2, k2] = points[i + 1];
+          if (s >= s1 && s <= s2) { kw = k1 + (s - s1) / (s2 - s1) * (k2 - k1); break; }
+        }
+        out.push(kw);
+      }
+      return out;
+    }
+
+    // Modell: Anstieg bis 10 %, Plateau auf Peak bis zum Knick, danach Abfall.
+    function curveShape(s, knee) {
+      if (s < 10) return 0.75 + 0.25 * (s / 10);
+      if (s <= knee) return 1;
+      const x = (100 - s) / (100 - knee);
+      return 0.05 + 0.95 * Math.pow(x, 1.6);
+    }
+    function buildModelCurve(peak, knee) {
+      const out = [];
+      for (let s = 0; s <= 100; s++) out.push(Math.max(3, peak * curveShape(s, knee)));
+      return out;
+    }
+    // Ladezeit 10→80 % an einer Säule ohne eigenes Limit (so wie im Dashboard gerechnet)
+    function minutes1080(values, kwh) {
+      const eff = (100 - HPC_LOSS_PERCENT) / 100;
+      let h = 0;
+      for (let s = 10; s < 80; s++) h += (kwh / 100) / (values[s] * eff);
+      return h * 60;
+    }
+    // Mit diesem Peak und Akku erreichbare Spanne für 10→80 % (schnellste … langsamste Kurvenform)
+    function achievable1080(peak, kwh) {
+      return [minutes1080(buildModelCurve(peak, 99.5), kwh), minutes1080(buildModelCurve(peak, 10), kwh)];
+    }
+    // Knick per Bisektion so wählen, dass 10→80 % genau t1080 Minuten dauert
+    function fitModelCurve(peak, kwh, t1080) {
+      let lo = 10, hi = 99.5;
+      for (let i = 0; i < 40; i++) {
+        const mid = (lo + hi) / 2;
+        if (minutes1080(buildModelCurve(peak, mid), kwh) > t1080) lo = mid; else hi = mid;
+      }
+      return buildModelCurve(peak, (lo + hi) / 2);
+    }
+    function buildCurve(c) {
+      return c.curve ? interpolatePoints(c.curve) : fitModelCurve(c.peak, c.kwh, c.t1080);
+    }
 
     function getHpcPowerAtSoc(soc) {
-      if (soc <= dcPowerProfile183[0].soc) return dcPowerProfile183[0].kw;
-      if (soc >= 100) return dcPowerProfile183[dcPowerProfile183.length - 1].kw;
+      const s = Math.max(0, Math.min(100, soc));
+      const i = Math.floor(s);
+      if (i >= 100) return carCurve[100];
+      return carCurve[i] + (s - i) * (carCurve[i + 1] - carCurve[i]);
+    }
 
-      for (let i = 0; i < dcPowerProfile183.length - 1; i++) {
-        const p1 = dcPowerProfile183[i];
-        const p2 = dcPowerProfile183[i + 1];
-        if (soc >= p1.soc && soc <= p2.soc) {
-          const ratio = (soc - p1.soc) / (p2.soc - p1.soc);
-          return p1.kw + ratio * (p2.kw - p1.kw);
-        }
-      }
-      return 50;
+    // Letzter SoC mit ≥ 95 % der Spitzenleistung
+    function getPlateauEnd() {
+      const max = Math.max(...carCurve);
+      let end = 0;
+      for (let s = 0; s <= 100; s++) if (carCurve[s] >= max * 0.95) end = s;
+      return end;
     }
 
     // 7 Charger Hardware Configurations
     const CHARGER_CONFIGS = [
-      {
-        id: 'schuko',
-        title: 'Schuko Haushaltssteckdose',
-        short: 'Schuko 2,3 kW',
-        subtitle: '1-phasig 230V / 10A Notladung',
-        badge: 'AC Notladung',
-        badgeClass: 'badge-slate',
-        maxPowerKw: 2.3,
-        type: 'AC',
-        tariffType: 'AC_HOME',
-        lossPercent: 12,
-        note: 'Notlösung für die Garage. Höhere Ladeverluste durch lange Steuergeräte-Laufzeit.'
-      },
-      {
-        id: 'cee_blue',
-        title: 'Camping CEE Blau',
-        short: 'CEE Blau',
-        subtitle: '1-phasig 230V / 16A dauerlastsicher',
-        badge: 'AC Camping',
-        badgeClass: 'badge-blue',
-        maxPowerKw: 3.7,
-        type: 'AC',
-        tariffType: 'AC_HOME',
-        lossPercent: 10,
-        ampAdjustable: true,
-        phases: 1,
-        note: 'Dauerlastsichere Camping-Steckdose mit mobilem Ladeziegel.'
-      },
-      {
-        id: 'wallbox_11',
-        title: 'Heim-Wallbox / CEE Rot 16A',
-        short: 'Heim-Wallbox',
-        subtitle: '3-phasig 400V / 16A (AC Optimum)',
-        badge: 'AC Optimum',
-        badgeClass: 'badge-emerald',
-        maxPowerKw: 11.0,
-        type: 'AC',
-        tariffType: 'AC_HOME',
-        lossPercent: 8,
-        ampAdjustable: true,
-        phases: 3,
-        note: 'Perfekt für den Alltag über Nacht. Schont die Batterie maximal.'
-      },
-      {
-        id: 'ac_public_11',
-        title: 'Öffentliche AC Ladesäule',
-        short: 'AC öffentlich 11 kW',
-        subtitle: 'Typ 2 (11 / 22 kW Säule im Stadtgebiet)',
-        badge: 'AC Öffentlich',
-        badgeClass: 'badge-teal',
-        maxPowerKw: 11.0,
-        type: 'AC',
-        tariffType: 'AC_PUBLIC',
-        lossPercent: 8,
-        note: 'Klassische Stadtladesäule. Auch an 22 kW Säulen lädt der Born mit maximal 11 kW On-Board.'
-      },
-      {
-        id: 'dc_50',
-        title: 'DC Schnelllader (50 kW)',
-        short: 'DC 50 kW',
-        subtitle: 'Triple-Charger / Raststätte / Supermarkt',
-        badge: 'DC 50 kW',
-        badgeClass: 'badge-slate',
-        maxPowerKw: 50.0,
-        type: 'DC',
-        tariffType: 'DC_PUBLIC',
-        lossPercent: 5,
-        note: 'Kompakte Gleichstromsäule. Ideal während eines 45-Minuten-Einkaufs.'
-      },
-      {
-        id: 'dc_150',
-        title: 'DC Schnelllader (150 kW)',
-        short: 'DC 150 kW',
-        subtitle: 'Autobahn / EnBW / Aral pulse',
-        badge: 'DC 150 kW',
-        badgeClass: 'badge-sky',
-        maxPowerKw: 150.0,
-        type: 'DC',
-        tariffType: 'DC_PUBLIC',
-        lossPercent: 5,
-        note: 'Hervorragende Reisegeschwindigkeit auf der Fernstrecke.'
-      },
-      {
-        id: 'dc_hpc',
-        title: 'DC HPC Ultra-Fast (183 kW)',
-        short: 'HPC 183 kW',
-        subtitle: 'Ionity / Fastned / Tesla v4',
-        badge: 'CUPRA MAX PEAK',
-        badgeClass: 'badge-copper',
-        maxPowerKw: 183.0,
-        type: 'DC',
-        tariffType: 'DC_PUBLIC',
-        isHpc: true,
-        lossPercent: 4.5,
-        note: 'Maximaler Peak des Born Endurance mit vorkonditionierter Batterie!'
-      }
+      { id: 'schuko', title: 'Schuko Haushaltssteckdose', short: 'Schuko 2,3 kW',
+        subtitle: '1-phasig 230V / 10A Notladung', badge: 'AC Notladung', badgeClass: 'badge-slate',
+        maxPowerKw: 2.3, type: 'AC', tariffType: 'AC_HOME', lossPercent: 12 },
+      { id: 'cee_blue', title: 'Camping CEE Blau', short: 'CEE Blau',
+        subtitle: '1-phasig 230V / 16A dauerlastsicher', badge: 'AC Camping', badgeClass: 'badge-blue',
+        maxPowerKw: 3.7, type: 'AC', tariffType: 'AC_HOME', lossPercent: 10, ampAdjustable: true, phases: 1 },
+      { id: 'wallbox_11', title: 'Heim-Wallbox / CEE Rot 16A', short: 'Heim-Wallbox',
+        subtitle: '3-phasig 400V / 16A (AC Optimum)', badge: 'AC Optimum', badgeClass: 'badge-emerald',
+        maxPowerKw: 11.0, type: 'AC', tariffType: 'AC_HOME', lossPercent: 8, ampAdjustable: true, phases: 3 },
+      { id: 'ac_public_11', title: 'Öffentliche AC Ladesäule', short: 'AC öffentlich',
+        subtitle: 'Typ 2 (11 / 22 kW Säule im Stadtgebiet)', badge: 'AC Öffentlich', badgeClass: 'badge-teal',
+        maxPowerKw: 22.0, type: 'AC', tariffType: 'AC_PUBLIC', lossPercent: 8, phases: 3, amps: 32 },
+      { id: 'dc_50', title: 'DC Schnelllader (50 kW)', short: 'DC 50 kW',
+        subtitle: 'Triple-Charger / Raststätte / Supermarkt', badge: 'DC 50 kW', badgeClass: 'badge-slate',
+        maxPowerKw: 50.0, type: 'DC', tariffType: 'DC_PUBLIC', lossPercent: 5 },
+      { id: 'dc_150', title: 'DC Schnelllader (150 kW)', short: 'DC 150 kW',
+        subtitle: 'Autobahn / EnBW / Aral pulse', badge: 'DC 150 kW', badgeClass: 'badge-sky',
+        maxPowerKw: 150.0, type: 'DC', tariffType: 'DC_PUBLIC', lossPercent: 5 },
+      { id: 'dc_hpc', title: 'DC HPC Ultra-Fast', short: 'HPC',
+        subtitle: 'Ionity / Fastned / Tesla v4', badge: 'MAX PEAK', badgeClass: 'badge-copper',
+        maxPowerKw: 400.0, type: 'DC', tariffType: 'DC_PUBLIC', isHpc: true, lossPercent: HPC_LOSS_PERCENT }
     ];
     const chargerById = id => CHARGER_CONFIGS.find(c => c.id === id);
 
-    // AC-Leistung aus Phasen × 230V × Ampere (gedeckelt auf 11 kW On-Board)
+    // AC-Leistung: Phasen begrenzt durch den Bordlader, gedeckelt auf dessen Leistung
     function getAcPowerKw(phases, amps) {
-      return Math.min(OBC_MAX_KW, phases * AC_PHASE_VOLTAGE * amps / 1000);
+      const usablePhases = Math.min(phases, car.ph);
+      return Math.min(car.obc, usablePhases * AC_PHASE_VOLTAGE * amps / 1000);
     }
 
-    // An die Heim-Amperezahl angepasste Kopie der Lader-Konfiguration.
-    // Verluste: Basiswert bei 16 A + feste Grundlast (~110 W), deren Anteil bei kleiner Leistung steigt.
+    // Fahrzeug- und Ampere-abhängige Kopie der Lader-Konfiguration
     function getEffectiveCharger(charger, homeAmps) {
-      if (!charger.ampAdjustable) return charger;
+      if (charger.isHpc) {
+        return { ...charger, maxPowerKw: car.peak, title: `DC HPC Ultra-Fast (${car.peak} kW)`,
+          short: `HPC ${car.peak} kW`, badge: car.builtin ? 'CUPRA MAX PEAK' : 'MAX PEAK' };
+      }
+      if (charger.type === 'DC') return charger;
 
+      if (charger.id === 'schuko') {
+        const p = Math.min(charger.maxPowerKw, car.obc);
+        return { ...charger, maxPowerKw: p, short: `Schuko ${formatKw(p)}` };
+      }
+
+      if (charger.id === 'ac_public_11') {
+        const p = getAcPowerKw(charger.phases, charger.amps);
+        const subtitle = car.ph === 1
+          ? 'Typ 2 (11 / 22 kW Säule) – Auto lädt nur 1-phasig'
+          : charger.subtitle;
+        return { ...charger, maxPowerKw: p, short: `AC öffentlich ${formatKw(p)}`, subtitle };
+      }
+
+      // Heim-Lader mit einstellbarem Strom (CEE Blau, Wallbox).
+      // Verluste: Basiswert bei 16 A + feste Grundlast (~110 W), deren Anteil bei kleiner Leistung steigt.
       const powerKw = getAcPowerKw(charger.phases, homeAmps);
       const refPowerKw = getAcPowerKw(charger.phases, AC_REF_AMPS);
       const lossPercent = charger.lossPercent + 100 * AC_OVERHEAD_KW * (1 / powerKw - 1 / refPowerKw);
       const isFull = homeAmps === AC_REF_AMPS;
 
-      const subtitle = charger.phases === 1
-        ? `1-phasig 230V / ${homeAmps}A ${isFull ? 'dauerlastsicher' : '(gedrosselt)'}`
-        : `3-phasig 400V / ${homeAmps}A ${isFull ? '(AC Optimum)' : '(gedrosselt)'}`;
-
+      let subtitle;
+      if (charger.phases === 1) {
+        subtitle = `1-phasig 230V / ${homeAmps}A ${isFull ? 'dauerlastsicher' : '(gedrosselt)'}`;
+      } else if (car.ph === 1) {
+        subtitle = `3-phasig 400V / ${homeAmps}A – Auto lädt nur 1-phasig`;
+      } else {
+        subtitle = `3-phasig 400V / ${homeAmps}A ${isFull ? '(AC Optimum)' : '(gedrosselt)'}`;
+      }
       return { ...charger, maxPowerKw: powerKw, lossPercent, subtitle, amps: homeAmps };
     }
 
-    function formatPercent(v) {
-      return (Math.round(v * 10) / 10).toString().replace('.', ',');
-    }
-
-    function formatKw(v) {
-      return v.toFixed(1).replace('.', ',') + ' kW';
-    }
-
-    function formatEuro(v) {
-      return v.toFixed(2).replace('.', ',') + ' €';
-    }
-
+    // ---------- Formatierung ----------
+    function formatPercent(v) { return (Math.round(v * 10) / 10).toString().replace('.', ','); }
+    function formatKw(v) { return v.toFixed(1).replace('.', ',') + ' kW'; }
+    function formatEuro(v) { return v.toFixed(2).replace('.', ',') + ' €'; }
+    function formatNum(v) { return (Math.round(v * 10) / 10).toString().replace('.', ','); }
     function formatDuration(totalMinutes) {
       const hours = Math.floor(totalMinutes / 60);
       const mins = totalMinutes % 60;
-      return hours > 0
-        ? `${hours} Std.${mins > 0 ? ' ' + mins + ' Min.' : ''}`
-        : `${mins} Min.`;
+      return hours > 0 ? `${hours} Std.${mins > 0 ? ' ' + mins + ' Min.' : ''}` : `${mins} Min.`;
+    }
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
     }
 
     function priceFor(charger, prices) {
@@ -840,7 +929,7 @@
     // Calculation Routine
     function calculateChargerResult(charger, startSoc, targetSoc, prices) {
       const deltaPercent = targetSoc - startSoc;
-      const netKwhNeeded = (deltaPercent / 100) * BATTERY_NET_KWH;
+      const netKwhNeeded = (deltaPercent / 100) * car.kwh;
 
       const efficiency = (100 - charger.lossPercent) / 100;
       const grossKwhDrawn = netKwhNeeded / efficiency;
@@ -850,31 +939,25 @@
       const totalCost = grossKwhDrawn * pricePerKwh;
 
       // Kosten pro 100 km: realer Verbrauch + Ladeverluste dieses Laders × Tarif
-      const costPer100Km = (REAL_KWH_PER_100KM / efficiency) * pricePerKwh;
+      const realKwhPer100 = car.kwh / car.real * 100;
+      const costPer100Km = (realKwhPer100 / efficiency) * pricePerKwh;
 
       let durationHours = 0;
       if (charger.type === 'AC') {
-        const effectiveNetKw = charger.maxPowerKw * efficiency;
-        durationHours = netKwhNeeded / effectiveNetKw;
+        durationHours = netKwhNeeded / (charger.maxPowerKw * efficiency);
       } else {
-        let totalH = 0;
         for (let s = startSoc; s < targetSoc; s++) {
-          const kwhChunk = (1 / 100) * BATTERY_NET_KWH;
-          const carCurvePower = getHpcPowerAtSoc(s);
-          const actualPowerKw = Math.min(charger.maxPowerKw, carCurvePower);
-          const effectiveChunkPower = actualPowerKw * efficiency;
-          totalH += kwhChunk / effectiveChunkPower;
+          const actualPowerKw = Math.min(charger.maxPowerKw, getHpcPowerAtSoc(s));
+          durationHours += (car.kwh / 100) / (actualPowerKw * efficiency);
         }
-        durationHours = totalH;
       }
 
       const totalMinutes = Math.round(durationHours * 60);
-      const durationFormatted = formatDuration(totalMinutes);
-
-      const wltpGained = deltaPercent * (RANGE_WLTP_KM / 100);
+      const wltpGained = deltaPercent * (car.wltp / 100);
       const kmPerHour = durationHours > 0 ? Math.round(wltpGained / durationHours) : 0;
 
-      return { durationHours, totalMinutes, durationFormatted, netKwhNeeded, grossKwhDrawn, lossKwh, totalCost, costPer100Km, kmPerHour };
+      return { durationHours, totalMinutes, durationFormatted: formatDuration(totalMinutes),
+        netKwhNeeded, grossKwhDrawn, lossKwh, totalCost, costPer100Km, kmPerHour };
     }
 
     // DOM Elements
@@ -889,6 +972,7 @@
     const presetButtons = document.querySelectorAll('.preset-btn');
     const departureInput = $('departureTime');
     const planChargerSelect = $('planCharger');
+    const carSelect = $('carSelect');
 
     let currentFilter = DEFAULTS.filter;
     let pinnedId = DEFAULTS.pinned;
@@ -898,13 +982,12 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         return raw ? { ...DEFAULTS, ...JSON.parse(raw) } : { ...DEFAULTS };
-      } catch (e) {
-        return { ...DEFAULTS };
-      }
+      } catch (e) { return { ...DEFAULTS }; }
     }
 
     function collectSettings() {
       return {
+        carId: car.id,
         startSoc: parseInt(startSocSlider.value),
         targetSoc: parseInt(targetSocSlider.value),
         acPrice: parseFloat(acPriceSlider.value),
@@ -922,6 +1005,7 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collectSettings())); } catch (e) { /* Speicher nicht verfügbar */ }
     }
 
+    // Wendet alles außer dem Auto an (das Auto bleibt beim Zurücksetzen erhalten)
     function applySettings(s) {
       startSocSlider.value = s.startSoc;
       targetSocSlider.value = s.targetSoc;
@@ -940,20 +1024,14 @@
     const TAB_SECTIONS = { chargers: 'tabContentChargers', curve: 'tabContentCurve', info: 'tabContentInfo' };
 
     function switchTab(tab) {
-      Object.entries(TAB_SECTIONS).forEach(([key, sectionId]) => {
-        $(sectionId).hidden = key !== tab;
-      });
-      document.querySelectorAll('.seg-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
-      });
+      Object.entries(TAB_SECTIONS).forEach(([key, sectionId]) => { $(sectionId).hidden = key !== tab; });
+      document.querySelectorAll('.seg-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
     }
 
     // ---------- Filter Chips ----------
     function filterChargers(type) {
       currentFilter = type;
-      document.querySelectorAll('.chip').forEach(chip => {
-        chip.classList.toggle('active', chip.dataset.filter === type);
-      });
+      document.querySelectorAll('.chip').forEach(chip => chip.classList.toggle('active', chip.dataset.filter === type));
       updateAll();
     }
 
@@ -977,8 +1055,6 @@
       updateAll();
     }
 
-    // Markiert den Preset-Button, dessen Werte zu den aktuellen Reglern passen.
-    // Bei manuell verstellten Reglern ohne passendes Preset ist keiner markiert.
     function updatePresetHighlight(startSoc, targetSoc) {
       presetButtons.forEach(btn => {
         const matches = parseInt(btn.dataset.start) === startSoc && parseInt(btn.dataset.target) === targetSoc;
@@ -986,26 +1062,278 @@
       });
     }
 
-    // Keep sliders valid
     function validateSliders() {
       let start = parseInt(startSocSlider.value);
       let target = parseInt(targetSocSlider.value);
       if (start >= target) {
         if (target < 100) {
-          target = start + 5;
-          targetSocSlider.value = Math.min(100, target);
+          targetSocSlider.value = Math.min(100, start + 5);
         } else {
-          start = target - 5;
-          startSocSlider.value = Math.max(0, start);
+          startSocSlider.value = Math.max(0, target - 5);
         }
       }
+    }
+
+    // ---------- Fahrzeugauswahl ----------
+    const NEW_CAR_VALUE = '__new__';
+
+    function fillCarSelect() {
+      carSelect.innerHTML = '';
+      const addGroup = (label, cars) => {
+        if (!cars.length) return;
+        const group = document.createElement('optgroup');
+        group.label = label;
+        cars.forEach(c => group.appendChild(new Option(c.name, c.id)));
+        carSelect.appendChild(group);
+      };
+      addGroup('Standard', BUILTIN_CARS);
+      addGroup('Eigene Autos', customCars);
+      carSelect.appendChild(new Option('＋ Neues Auto anlegen…', NEW_CAR_VALUE));
+      carSelect.value = car.id;
+    }
+
+    function selectCar(id, render = true) {
+      car = carById(id) || carById(DEFAULT_CAR_ID);
+      carCurve = buildCurve(car);
+      fillCarSelect();
+      fillPlanChargerSelect();
+      renderCarStatic();
+      initChart();
+      if (render) updateAll();
+    }
+
+    // Alles, was sich nur beim Fahrzeugwechsel ändert
+    function renderCarStatic() {
+      $('carTitle').textContent = car.name.toUpperCase();
+      $('carArchPill').hidden = !car.arch;
+      $('carArchPill').textContent = car.arch ? `${car.arch}V` : '';
+      $('carSubtitle').textContent = `${formatNum(car.kwh)} kWh netto · ${car.wltp} km WLTP`;
+      $('headerPeak').textContent = `${car.peak} kW`;
+      $('editCarBtn').hidden = !!car.builtin;
+      $('infoEditBtn').hidden = !!car.builtin;
+
+      const hpc = getEffectiveCharger(chargerById('dc_hpc'), AC_REF_AMPS);
+      const r1080 = calculateChargerResult(hpc, 10, 80, { acHome: 0, acPublic: 0, dc: 0 });
+      $('chartTitle').textContent = `${car.name} Ladekurve`;
+      $('chartSub').textContent = `${car.peak} kW Peak bis ~${getPlateauEnd()}% SoC · 10→80% in ${r1080.totalMinutes} Min.`;
+      $('chartNote').textContent = car.curve
+        ? 'Kurve aus gemessenen Stützpunkten.'
+        : `Kurve modelliert aus deinen Angaben (${car.peak} kW Peak, 10→80% in ${car.t1080} Min.). Der echte Verlauf kann je nach Temperatur und Software abweichen.`;
+
+      renderInfo();
+    }
+
+    // ---------- Info-Reiter ----------
+    function renderInfo() {
+      const consumption = Math.round(car.kwh * 1000 / car.real);
+      const specs = [
+        ['Akku netto', `${formatNum(car.kwh)} kWh`, 'copper'],
+        ['Spannung', car.arch ? `${car.arch} V` : '–'],
+        ['Reichweite WLTP', `${car.wltp} km`],
+        ['Reichweite real', `${car.real} km`, 'green'],
+        ['Verbrauch real', `${consumption} Wh/km`],
+        ['AC-Lader im Auto', `${formatNum(car.obc)} kW ${car.ph === 1 ? '1~' : '3~'}`],
+        ['DC Peak', `${car.peak} kW`, 'copper'],
+        ['DC 10→80%', `${car.t1080} Min.`]
+      ];
+      $('infoTitle').textContent = car.name;
+      $('specGrid').innerHTML = specs.map(([label, value, cls]) =>
+        `<div class="spec"><small>${label}</small><strong class="${cls || ''}">${esc(value)}</strong></div>`).join('');
+      $('specSource').textContent = car.builtin
+        ? 'Vorinstalliertes Fahrzeug mit gemessener Ladekurve.'
+        : 'Eigenes Fahrzeug – Werte aus deiner Eingabe, nur auf diesem Gerät gespeichert.';
+      renderTips();
+    }
+
+    function renderTips() {
+      const tips = [];
+      const name = esc(car.name);
+
+      if (car.ph === 1) {
+        tips.push({ icon: '⚡', cls: 'c-copper', title: 'Nur einphasiges AC-Laden',
+          text: `Der ${name} lädt AC nur einphasig mit max. ${formatNum(car.obc)} kW. An einer 3-phasigen Wallbox nutzt er nur eine Phase – bei 16 A also ca. 3,7 kW.` });
+      } else if (car.obc >= 22) {
+        tips.push({ icon: '⚡', cls: 'c-copper', title: '22 kW AC möglich',
+          text: `Der ${name} lädt mit seinem 22 kW AC-Lader an 32 A-Säulen doppelt so schnell wie mit 11 kW.` });
+      } else {
+        tips.push({ icon: '⚡', cls: 'c-copper', title: `Warum keine 22 kW AC?`,
+          text: `Der ${name} hat einen ${formatNum(car.obc)} kW AC-Lader. An einer 22 kW Wallbox (32 A) lädt er daher mit maximal ${formatNum(car.obc)} kW.` });
+      }
+
+      tips.push({ icon: '❄️', cls: 'c-green', title: 'Vorkonditionierung',
+        text: `Die ${car.peak} kW Peak erreicht der Akku nur warm. Setze die Ladesäule als Navigationsziel oder heize den Akku manuell vor, damit der ${name} im Winter nicht gedrosselt lädt.` });
+
+      const hpc = getEffectiveCharger(chargerById('dc_hpc'), AC_REF_AMPS);
+      const zero = { acHome: 0, acPublic: 0, dc: 0 };
+      const r1080 = calculateChargerResult(hpc, 10, 80, zero);
+      const r80100 = calculateChargerResult(hpc, 80, 100, zero);
+      tips.push({ icon: '⏱️', cls: 'c-white', title: '10% → 80% Taktik',
+        text: `Von 10% auf 80% vergehen rund ${r1080.totalMinutes} Minuten. Die letzten 20% dauern nochmals ca. ${r80100.totalMinutes} Minuten – auf Langstrecke spart ein Stopp bei 80% spürbar Reisezeit.` });
+
+      if (car.arch >= 800) {
+        tips.push({ icon: '🔋', cls: 'c-amber', title: '800-Volt-Technik',
+          text: `Mit ${car.arch} V lädt der ${name} an HPC-Säulen am schnellsten. An älteren 400-V-Säulen kann die Leistung deutlich niedriger ausfallen.` });
+      }
+
+      tips.push({ icon: '🔧', cls: 'c-sky', title: 'Ladestrom reduzieren',
+        text: 'Weniger Ampere schonen Hausinstallation und Sicherung, kosten aber Effizienz: Die Fahrzeugelektronik zieht während des Ladens eine feste Grundlast (~110 W). Je kleiner die Ladeleistung, desto größer deren Anteil – die Verluste steigen spürbar.' });
+
+      tips.push({ icon: '💶', cls: 'c-white', title: 'Kosten pro 100 km',
+        text: `Berechnet mit dem realen Verbrauch (${formatNum(car.kwh)} kWh netto auf ${car.real} km ≈ ${formatNum(car.kwh / car.real * 100)} kWh/100 km), zuzüglich der Ladeverluste des jeweiligen Laders und multipliziert mit dem eingestellten Strompreis.` });
+
+      $('tipsTitle').textContent = 'Praxis-Tipps';
+      $('tipsContainer').innerHTML = tips.map(t => `
+        <div class="tip">
+          <div class="tip-title ${t.cls}"><span>${t.icon}</span> ${t.title}</div>
+          <p>${t.text}</p>
+        </div>`).join('');
+    }
+
+    // ---------- Formular: Auto anlegen / bearbeiten ----------
+    const CAR_FIELDS = [
+      { key: 'name', label: 'Name', type: 'text', full: true, placeholder: 'z. B. Skoda Elroq 85', maxLength: 40 },
+      { key: 'kwh', label: 'Akku netto', unit: 'kWh', min: 10, max: 200, placeholder: '77', hint: 'Nutzbare Kapazität' },
+      { key: 'wltp', label: 'Reichweite WLTP', unit: 'km', min: 50, max: 1200, placeholder: '581', integer: true },
+      { key: 'real', label: 'Reichweite real', unit: 'km', min: 50, max: 1200, placeholder: '450', integer: true, hint: 'z. B. „Real Range“ der EVDB' },
+      { key: 'obc', label: 'AC-Lader im Auto', unit: 'kW', min: 1, max: 22, placeholder: '11' },
+      { key: 'ph', label: 'AC-Phasen', type: 'select', options: [['3', '3-phasig'], ['1', '1-phasig']] },
+      { key: 'arch', label: 'Spannung', type: 'select', options: [['', 'keine Angabe'], ['400', '400 V'], ['800', '800 V']] },
+      { key: 'peak', label: 'DC-Spitzenleistung', unit: 'kW', min: 20, max: 500, placeholder: '135', integer: true },
+      { key: 't1080', label: 'DC 10→80 %', unit: 'Min.', min: 5, max: 180, placeholder: '28', integer: true, hint: 'Ladezeit an schneller Säule' }
+    ];
+    let editingCarId = null;
+
+    function buildCarForm() {
+      $('carFormFields').innerHTML = CAR_FIELDS.map(f => {
+        const label = `<label for="f_${f.key}">${f.label}${f.unit ? ` <span class="u">(${f.unit})</span>` : ''}</label>`;
+        const control = f.type === 'select'
+          ? `<select id="f_${f.key}">${f.options.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>`
+          : f.type === 'text'
+            ? `<input id="f_${f.key}" type="text" maxlength="${f.maxLength}" placeholder="${f.placeholder}" autocomplete="off">`
+            : `<input id="f_${f.key}" type="text" inputmode="decimal" placeholder="${f.placeholder}" autocomplete="off">`;
+        return `<div class="form-field ${f.full ? 'full' : ''}" id="ff_${f.key}">${label}${control}` +
+          `${f.hint ? `<p class="hint">${f.hint}</p>` : ''}<p class="err" hidden></p></div>`;
+      }).join('');
+    }
+
+    function parseNum(str) {
+      const t = String(str).trim().replace(',', '.');
+      return /^\d+(\.\d+)?$/.test(t) ? parseFloat(t) : NaN;
+    }
+
+    function setFieldError(key, msg) {
+      const wrap = $('ff_' + key);
+      wrap.classList.toggle('invalid', !!msg);
+      const err = wrap.querySelector('.err');
+      err.hidden = !msg;
+      err.textContent = msg || '';
+    }
+
+    function openCarForm(existing) {
+      editingCarId = existing ? existing.id : null;
+      $('carFormTitle').textContent = existing ? 'Auto bearbeiten' : 'Neues Auto anlegen';
+      $('carFormSave').textContent = existing ? 'Änderungen speichern' : 'Auto speichern';
+      $('carFormDelete').hidden = !existing;
+      $('carFormNote').hidden = true;
+      CAR_FIELDS.forEach(f => {
+        const el = $('f_' + f.key);
+        if (existing) {
+          const v = existing[f.key];
+          el.value = v === undefined || v === null ? '' : (typeof v === 'number' ? String(v).replace('.', ',') : String(v));
+        } else {
+          el.value = f.type === 'select' ? f.options[0][0] : '';
+        }
+        setFieldError(f.key, '');
+      });
+      $('carSheet').hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCarForm() {
+      $('carSheet').hidden = true;
+      document.body.style.overflow = '';
+      editingCarId = null;
+    }
+
+    function validateCarForm() {
+      const data = {};
+      let ok = true;
+      const fail = (key, msg) => { setFieldError(key, msg); ok = false; };
+
+      CAR_FIELDS.forEach(f => {
+        setFieldError(f.key, '');
+        const raw = $('f_' + f.key).value;
+        if (f.key === 'name') {
+          const name = raw.trim().replace(/\s+/g, ' ');
+          if (!name) return fail('name', 'Bitte einen Namen eingeben.');
+          const dup = allCars().some(c => c.id !== editingCarId && c.name.toLowerCase() === name.toLowerCase());
+          if (dup) return fail('name', 'Ein Auto mit diesem Namen gibt es schon.');
+          data.name = name;
+        } else if (f.key === 'ph') {
+          data.ph = raw === '1' ? 1 : 3;
+        } else if (f.key === 'arch') {
+          data.arch = raw ? parseInt(raw) : null;
+        } else {
+          const v = parseNum(raw);
+          if (raw.trim() === '') return fail(f.key, 'Pflichtfeld.');
+          if (isNaN(v)) return fail(f.key, 'Bitte eine Zahl eingeben.');
+          if (v < f.min || v > f.max) return fail(f.key, `Erlaubt: ${f.min}–${f.max} ${f.unit}.`);
+          data[f.key] = f.integer ? Math.round(v) : Math.round(v * 10) / 10;
+        }
+      });
+
+      if (ok && data.real > data.wltp) fail('real', 'Die reale Reichweite sollte nicht über WLTP liegen.');
+
+      // Passt die Ladezeit zur Spitzenleistung?
+      if (ok) {
+        const [fast, slow] = achievable1080(data.peak, data.kwh);
+        if (data.t1080 < Math.ceil(fast) || data.t1080 > Math.floor(slow)) {
+          fail('t1080', `Mit ${data.peak} kW Peak und ${formatNum(data.kwh)} kWh sind ${Math.ceil(fast)}–${Math.floor(slow)} Min. möglich.`);
+          $('carFormNote').hidden = false;
+          $('carFormNote').textContent = 'Prüfe Spitzenleistung und Ladezeit: Für 70 % des Akkus braucht es bei dieser Spitzenleistung mindestens ' +
+            `${Math.ceil(fast)} Minuten. Sehr lange Ladezeiten passen eher zu einer niedrigeren Spitzenleistung.`;
+        }
+      }
+      if (ok) $('carFormNote').hidden = true;
+
+      if (!ok) {
+        const firstBad = document.querySelector('.form-field.invalid input, .form-field.invalid select');
+        if (firstBad) firstBad.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+      return ok ? data : null;
+    }
+
+    function saveCarFromForm(evt) {
+      evt.preventDefault();
+      const data = validateCarForm();
+      if (!data) return;
+      let id = editingCarId;
+      if (id) {
+        customCars = customCars.map(c => c.id === id ? { ...c, ...data } : c);
+      } else {
+        id = 'custom-' + Date.now().toString(36);
+        customCars.push({ id, ...data });
+      }
+      saveCustomCars();
+      closeCarForm();
+      selectCar(id);
+    }
+
+    function deleteEditingCar() {
+      const target = customCars.find(c => c.id === editingCarId);
+      if (!target) return;
+      if (!window.confirm(`„${target.name}“ wirklich löschen?`)) return;
+      customCars = customCars.filter(c => c.id !== target.id);
+      saveCustomCars();
+      closeCarForm();
+      selectCar(car.id === target.id ? DEFAULT_CAR_ID : car.id);
     }
 
     // ---------- Untere Leiste: angehefteter Lader ----------
     function updateBottomBar(startSoc, targetSoc, prices, homeAmps) {
       const charger = getEffectiveCharger(chargerById(pinnedId), homeAmps);
       const res = calculateChargerResult(charger, startSoc, targetSoc, prices);
-      const powerHint = charger.type === 'AC' ? ` · ${formatKw(charger.maxPowerKw)}` : '';
+      const powerHint = charger.ampAdjustable ? ` · ${formatKw(charger.maxPowerKw)}` : '';
       $('bottomLabel').textContent = `📌 ${charger.short}${powerHint}`;
       $('quickDuration').textContent = res.durationFormatted;
       $('quickCost').textContent = `~${formatEuro(res.totalCost)}`;
@@ -1019,9 +1347,10 @@
 
     // ---------- Ladestart planen ----------
     function fillPlanChargerSelect() {
+      const keep = planChargerSelect.value || DEFAULTS.planCharger;
       planChargerSelect.innerHTML = CHARGER_CONFIGS
-        .map(c => `<option value="${c.id}">${c.short}</option>`).join('');
-      planChargerSelect.value = DEFAULTS.planCharger;
+        .map(c => `<option value="${c.id}">${esc(getEffectiveCharger(c, AC_REF_AMPS).short)}</option>`).join('');
+      planChargerSelect.value = chargerById(keep) ? keep : DEFAULTS.planCharger;
     }
 
     function formatClock(d) {
@@ -1042,7 +1371,6 @@
       const now = new Date();
       const [h, m] = (departureInput.value || DEFAULTS.departure).split(':').map(Number);
 
-      // Nächste Abfahrt zu dieser Uhrzeit (heute, sonst morgen)
       const departure = new Date(now);
       departure.setHours(h, m, 0, 0);
       if (departure <= now) departure.setDate(departure.getDate() + 1);
@@ -1052,6 +1380,7 @@
       const plugIn = new Date(departure.getTime() - res.totalMinutes * 60000);
       const depText = `${dayWord(departure, now)} ${formatClock(departure)}`;
       const box = $('planResult');
+      const label = esc(charger.short);
 
       if (plugIn >= now) {
         box.classList.remove('late');
@@ -1059,7 +1388,7 @@
         $('planTime').textContent = formatClock(plugIn);
         $('planDay').textContent = dayWord(plugIn, now);
         $('planSub').innerHTML =
-          `${startSoc}→${targetSoc}% an ${charger.short} dauert <strong>${res.durationFormatted}</strong> · ` +
+          `${startSoc}→${targetSoc}% an ${label} dauert <strong>${res.durationFormatted}</strong> · ` +
           `Abfahrt ${depText} · ${formatEuro(res.totalCost)}. Plane im Winter etwas Puffer ein.`;
       } else {
         const ready = new Date(now.getTime() + res.totalMinutes * 60000);
@@ -1069,7 +1398,7 @@
         $('planTime').textContent = formatClock(ready);
         $('planDay').textContent = dayWord(ready, now);
         $('planSub').innerHTML =
-          `${startSoc}→${targetSoc}% an ${charger.short} dauert <strong>${res.durationFormatted}</strong> – ` +
+          `${startSoc}→${targetSoc}% an ${label} dauert <strong>${res.durationFormatted}</strong> – ` +
           `das sind <strong>${formatDuration(lateMin)}</strong> nach der Abfahrt (${depText}). ` +
           `Wähle einen schnelleren Lader, mehr Ampere oder ein niedrigeres Ziel.`;
       }
@@ -1086,10 +1415,11 @@
         const isDC = charger.type === 'DC';
         const isThrottled = charger.ampAdjustable && charger.amps < AC_REF_AMPS;
         const isPinned = charger.id === pinnedId;
+        const dcLimited = isDC && !isHpc && car.peak < charger.maxPowerKw;
 
-        const powerLabel = isDC ? `⚡ ${charger.maxPowerKw} kW Peak` : `${formatKw(charger.maxPowerKw)} AC`;
+        const powerLabel = isDC ? `⚡ ${dcLimited ? car.peak : charger.maxPowerKw} kW Peak` : `${formatKw(charger.maxPowerKw)} AC`;
         const ampChip = charger.ampAdjustable
-          ? `<span class="amp-chip ${isThrottled ? 'warn' : ''}">${charger.phases}~ ${charger.amps} A</span>`
+          ? `<span class="amp-chip ${isThrottled ? 'warn' : ''}">${Math.min(charger.phases, car.ph)}~ ${charger.amps} A</span>`
           : '';
 
         return `
@@ -1099,7 +1429,7 @@
               <span class="cc-power ${isDC ? 'dc' : ''}">${powerLabel}${ampChip}</span>
             </div>
             <h4 class="cc-title">${charger.title}</h4>
-            <p class="cc-sub">${charger.subtitle}</p>
+            <p class="cc-sub">${charger.subtitle}${dcLimited ? ' · Auto begrenzt' : ''}</p>
             <div class="time-box ${isHpc ? 'hpc' : ''}">
               <div>
                 <span class="micro">Ladedauer</span>
@@ -1114,7 +1444,7 @@
               <div>Strom: <strong>${res.grossKwhDrawn.toFixed(1).replace('.', ',')} kWh</strong> (inkl. ${formatPercent(charger.lossPercent)}%)</div>
               <div class="right">Tempo: <strong class="green">+${res.kmPerHour} km/h</strong></div>
               <div>Pro 100 km (real): <strong class="copper">${formatEuro(res.costPer100Km)}</strong></div>
-              <button class="pin-btn tap-press ${isPinned ? 'on' : ''}" data-pin="${charger.id}" ${isPinned ? 'aria-pressed="true"' : 'aria-pressed="false"'}>
+              <button class="pin-btn tap-press ${isPinned ? 'on' : ''}" data-pin="${charger.id}" aria-pressed="${isPinned}">
                 ${isPinned ? '📌 In der Leiste' : '📌 Unten anzeigen'}
               </button>
             </div>
@@ -1122,9 +1452,9 @@
       }).join('');
     }
 
-    // ---------- SVG Charging Curve (ersetzt Chart.js) ----------
+    // ---------- SVG Charging Curve ----------
     const SVG_NS = 'http://www.w3.org/2000/svg';
-    const CH = { w: 340, h: 250, l: 44, r: 10, t: 12, b: 26, maxKw: 200 };
+    const CH = { w: 340, h: 250, l: 44, r: 10, t: 12, b: 26, maxKw: 200, step: 50 };
     const cx = soc => CH.l + (soc / 100) * (CH.w - CH.l - CH.r);
     const cy = kw => CH.t + (1 - kw / CH.maxKw) * (CH.h - CH.t - CH.b);
     const chart = {};
@@ -1142,36 +1472,38 @@
       return pts;
     }
 
+    // Wird bei jedem Fahrzeugwechsel neu aufgebaut; Y-Achse passend zum Peak
     function initChart() {
       const svg = $('chargingCurveChart');
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      CH.step = car.peak > 250 ? 100 : 50;
+      CH.maxKw = Math.max(CH.step * 2, Math.ceil((car.peak * 1.08) / CH.step) * CH.step);
       const font = 'font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:10px';
 
-      // Grid + Y-Achse
-      for (let kw = 0; kw <= CH.maxKw; kw += 50) {
+      for (let kw = 0; kw <= CH.maxKw; kw += CH.step) {
         svgEl('line', { x1: CH.l, x2: CH.w - CH.r, y1: cy(kw), y2: cy(kw), stroke: '#1e293b', 'stroke-width': 1 }, svg);
         const t = svgEl('text', { x: CH.l - 6, y: cy(kw) + 3, 'text-anchor': 'end', fill: '#64748b', style: font }, svg);
         t.textContent = kw + ' kW';
       }
-      // Grid + X-Achse
       for (let s = 0; s <= 100; s += 20) {
         svgEl('line', { x1: cx(s), x2: cx(s), y1: CH.t, y2: CH.h - CH.b, stroke: '#1e293b', 'stroke-width': 1 }, svg);
         const t = svgEl('text', { x: cx(s), y: CH.h - CH.b + 15, 'text-anchor': 'middle', fill: '#64748b', style: font }, svg);
         t.textContent = s + '%';
       }
 
-      // Gewähltes Fenster (Fläche + Linie)
       chart.windowArea = svgEl('polygon', { fill: 'rgba(200, 131, 73, 0.25)', stroke: 'none' }, svg);
-      // Komplette HPC-Kurve (gestrichelt)
       svgEl('polyline', { points: curvePoints(0, 100).join(' '), fill: 'none', stroke: '#64748b', 'stroke-width': 2, 'stroke-dasharray': '3 3', 'stroke-linejoin': 'round' }, svg);
       chart.windowLine = svgEl('polyline', { fill: 'none', stroke: '#c88349', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
-      // AC-Linie (Heim-Wallbox)
       chart.acLine = svgEl('line', { x1: cx(0), x2: cx(100), stroke: '#38bdf8', 'stroke-width': 1.5 }, svg);
       chart.acLabel = svgEl('text', { x: cx(0) + 4, 'text-anchor': 'start', fill: '#38bdf8', style: font }, svg);
-
-      // Tooltip-Elemente
       chart.cursor = svgEl('line', { y1: CH.t, y2: CH.h - CH.b, stroke: '#475569', 'stroke-width': 1, visibility: 'hidden' }, svg);
       chart.cursorDot = svgEl('circle', { r: 4, fill: '#c88349', stroke: '#0b111e', 'stroke-width': 2, visibility: 'hidden' }, svg);
+      $('chartTip').hidden = true;
+    }
 
+    // Tooltip-Ereignisse nur einmal verbinden
+    function wireChartEvents() {
+      const svg = $('chargingCurveChart');
       const tip = $('chartTip');
       const showTip = evt => {
         const rect = svg.getBoundingClientRect();
@@ -1227,14 +1559,14 @@
       const euro2 = v => v.toFixed(2).replace('.', ',');
 
       $('startSocDisplay').textContent = startSoc + '%';
-      $('headerWindow').textContent = `${startSoc}→${targetSoc}%`;
       $('targetSocDisplay').textContent = targetSoc + '%';
+      $('headerWindow').textContent = `${startSoc}→${targetSoc}%`;
       updatePresetHighlight(startSoc, targetSoc);
 
-      $('startSocWltp').textContent = `${Math.round((startSoc / 100) * RANGE_WLTP_KM)} km`;
-      $('startSocReal').textContent = `${Math.round((startSoc / 100) * RANGE_REAL_KM)} km`;
-      $('targetSocWltp').textContent = `${Math.round((targetSoc / 100) * RANGE_WLTP_KM)} km`;
-      $('targetSocReal').textContent = `${Math.round((targetSoc / 100) * RANGE_REAL_KM)} km`;
+      $('startSocWltp').textContent = `${Math.round((startSoc / 100) * car.wltp)} km`;
+      $('startSocReal').textContent = `${Math.round((startSoc / 100) * car.real)} km`;
+      $('targetSocWltp').textContent = `${Math.round((targetSoc / 100) * car.wltp)} km`;
+      $('targetSocReal').textContent = `${Math.round((targetSoc / 100) * car.real)} km`;
 
       $('acPriceLabel').textContent = euro2(prices.acHome) + ' €/kWh';
       $('acPublicPriceLabel').textContent = euro2(prices.acPublic) + ' €/kWh';
@@ -1250,18 +1582,19 @@
       $('ampsSummary').textContent = `${homeAmps} A · ${formatKw(wallboxKw)}`;
       $('ampsSummary').classList.toggle('warn', homeAmps < AC_REF_AMPS);
       document.querySelectorAll('.amp-preset').forEach(btn => btn.classList.toggle('active', parseInt(btn.dataset.amps) === homeAmps));
-      $('acCurveLegend').textContent = `Heim-Wallbox ${formatKw(wallboxKw)} (${homeAmps} A, max. 11 kW On-Board)`;
+      $('acCurveLegend').textContent =
+        `Heim-Wallbox ${formatKw(wallboxKw)} (${homeAmps} A, max. ${formatNum(car.obc)} kW im Auto${car.ph === 1 ? ', 1-phasig' : ''})`;
 
       // Delta Calculations
       const deltaPercent = targetSoc - startSoc;
-      const netKwh = (deltaPercent / 100) * BATTERY_NET_KWH;
+      const netKwh = (deltaPercent / 100) * car.kwh;
 
       $('batteryStartSegment').style.width = startSoc + '%';
       $('batteryDeltaSegment').style.width = deltaPercent + '%';
       $('deltaPercentDisplay').textContent = deltaPercent;
       $('netEnergySummary').textContent = `${netKwh.toFixed(1).replace('.', ',')} kWh`;
-      $('rangeWltpGained').textContent = Math.round(deltaPercent * (RANGE_WLTP_KM / 100));
-      $('rangeRealGained').textContent = Math.round(deltaPercent * (RANGE_REAL_KM / 100));
+      $('rangeWltpGained').textContent = Math.round(deltaPercent * (car.wltp / 100));
+      $('rangeRealGained').textContent = Math.round(deltaPercent * (car.real / 100));
 
       updateBottomBar(startSoc, targetSoc, prices, homeAmps);
       updatePlanner(startSoc, targetSoc, prices, homeAmps);
@@ -1300,6 +1633,25 @@
     [startSocSlider, targetSocSlider, acPriceSlider, acPublicPriceSlider, dcPriceSlider, homeAmpsSlider]
       .forEach(slider => slider.addEventListener('input', updateAll));
 
+    // Fahrzeugauswahl & Formular
+    carSelect.addEventListener('change', () => {
+      if (carSelect.value === NEW_CAR_VALUE) {
+        carSelect.value = car.id;
+        openCarForm(null);
+      } else {
+        selectCar(carSelect.value);
+      }
+    });
+    const editCurrent = () => { if (!car.builtin) openCarForm(car); };
+    $('editCarBtn').addEventListener('click', editCurrent);
+    $('infoEditBtn').addEventListener('click', editCurrent);
+    $('carForm').addEventListener('submit', saveCarFromForm);
+    $('carFormCancel').addEventListener('click', closeCarForm);
+    $('carFormClose').addEventListener('click', closeCarForm);
+    $('carFormDelete').addEventListener('click', deleteEditingCar);
+    $('carSheet').addEventListener('click', evt => { if (evt.target === $('carSheet')) closeCarForm(); });
+    document.addEventListener('keydown', evt => { if (evt.key === 'Escape' && !$('carSheet').hidden) closeCarForm(); });
+
     // Uhrzeit im Planer aktuell halten
     setInterval(updateAll, 60000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) updateAll(); });
@@ -1326,9 +1678,12 @@
       });
     }
 
-    fillPlanChargerSelect();
-    applySettings(loadSettings());
-    initChart();
+    // ---------- Start ----------
+    const startSettings = loadSettings();
+    buildCarForm();
+    wireChartEvents();
+    selectCar(startSettings.carId, false);
+    applySettings(startSettings);
     updateAll();
   </script>
 </body>
